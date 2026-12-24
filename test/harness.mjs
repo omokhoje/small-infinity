@@ -44,12 +44,14 @@ function instrument(url,ctx,next){
  if(url.endsWith('/game.js'))code+='\nexport const state={'+[...new Set(vars)].map(k=>'get '+k+'(){return '+k+'},set '+k+'(v){'+k+'=v}').join(',')+'};\n';
  return {...mod,source:code};
 }
-export async function boot({width=1366,height=900,touch=false,reduced=false,audio=true,nativePopover=true}={}){
+export async function boot({width=1366,height=900,touch=false,reduced=false,audio=true,nativePopover=true,firstVisit=false}={}){
  const errors=[];
  const vc=new VirtualConsole();
  vc.on('jsdomError',e=>errors.push(e.detail||e));
  const {window:win}=new JSDOM(readFileSync(new URL('index.html',root),'utf8'),{pretendToBeVisual:true,url:'https://omokhoje.com/small-infinity/play/',virtualConsole:vc});
  const doc=win.document,$=id=>doc.getElementById(id);
+ // Most tests start in free play, as on a return visit.
+ if(!firstVisit)win.localStorage.setItem('smallInfinityIntroV1','done');
  let now=10000,serial=0;
  const raf=new Map(),timers=new Map();
  const media=q=>({matches:q.includes('reduced-motion')?reduced:

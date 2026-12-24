@@ -1,3 +1,4 @@
+import {makeIntro} from './intro.js';
 import {imperial,measureMM,meters,bodyText,speedText,num,foot} from './units.js';
 import {makeClimber} from './climb.js';
 import {makeRig} from './rig.js';
@@ -1029,9 +1030,24 @@ const chapters=[
  ['house','Climb the porch steps','Hold forward as a beetle at 10× speed. Follow the brick up and over each edge.'],
  ['distance','Space journeys','Compare the Moon, Mars and a star. Change bodies and see how far the same walk takes you.']
 ];
+const intro=makeIntro({
+ resetAtHouse(replay){
+  if(!replay)return p.distanceTo(sites[12].p);
+  // Set human size before picking a landing spot. Small bodies normally
+  // arrive at the lip of the step instead of the human starting point.
+  picker.close();bodyView();
+  mode='human';size=sizes.human;first=false;pace=1;
+  goto(12);sizeUI();
+  return p.distanceTo(sites[12].p)
+ },
+ toggleJourney(){journeySwitch();return {size,trip}},
+ endJourney(){cancelTrip();resetKeys();rested=false},
+ showMap(){open('map','moon')}
+});
 let nextChapter=0;
 function tourMenu(){
  return '<div id="tour"><div class="label">Guided exploration</div><h2>From the doorstep to the stars</h2><p>Follow the path or start anywhere. Return here with Explore.</p>'+
+  '<button data-do="intro">'+icon('house')+'Replay intro <small>House to Moon</small></button>'+
  chapters.map(([symbol,title,tip],i)=>'<button class="chapter" data-do="tour'+i+'" '+(nextChapter===i?'aria-current="step"':'')+'><span class="chapterNum">'+(i+1)+'</span>'+icon(symbol)+'<span><b>'+title+'</b><small>'+tip+'</small></span><i>›</i></button>').join('')+'</div>'
 }
 function beginChapter(i){
@@ -1315,6 +1331,7 @@ panel.onclick=e=>{
  if(el.dataset.tab)return open(el.dataset.tab);
  let op=el.dataset.do;if(!op)return;
  let i=parseInt(op.replace(/[^0-9]/g,''));
+ if(op==='intro')return intro.start();
  if(op.startsWith('tour'))return beginChapter(i);
  if(op==='voyage'){panel.close();voyages.open(2);return}
  if(op==='audio')return audioSwitch();
@@ -1405,7 +1422,7 @@ $('hud').addEventListener('click',e=>{
 $('bodyRange').addEventListener('pointerup',()=>world.focus({preventScroll:true}));
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.altKey||e.ctrlKey&&e.code!=='ControlLeft')return;
- if($('spacePanel').open||panel.open||e.target.tagName==='INPUT'&&(e.code.startsWith('Arrow')||e.target.id==='speedValue'))return;
+ if($('intro').open||$('spacePanel').open||panel.open||e.target.tagName==='INPUT'&&(e.code.startsWith('Arrow')||e.target.id==='speedValue'))return;
  if(picker.open&&e.code==='Escape')return;
  if(picker.open&&e.code!=='KeyF'&&e.code!=='Tab'&&e.code!=='Enter'&&e.code!=='Space')picker.close();
  const code=e.code;
@@ -1560,8 +1577,10 @@ function animate(t){
  // Retain a single render target when input starts and stops. Changing
  // resolution on each key press made the horizon and highlights flash.
  clock.value+=verySlow?Math.min(.62,delta):dt;
- advance(now);journeyStep(now);panTick();
+ advance(now);journeyStep(now);intro.update(size,trip);panTick();
  draw();hud();
 }
 window.addEventListener('resize',()=>rested=false);
-goto(12);sizeUI();moveClock=performance.now();draw();hud();$('load').hidden=true;requestAnimationFrame(animate);
+goto(12);sizeUI();moveClock=performance.now();draw();hud();$('load').hidden=true;
+if(!found.size)intro.firstVisit();
+requestAnimationFrame(animate);

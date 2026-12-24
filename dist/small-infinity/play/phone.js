@@ -68,7 +68,7 @@ function preset(event){
     button.matches('#modes button,#cellEnd,#humanEnd,#journey,#change'))drawer(null)
 }
 function shortcuts(e){
- if($('panel').open||$('spacePanel').open||e.altKey||e.ctrlKey||e.metaKey||e.target.id==='speedValue')return;
+ if($('intro').open||$('panel').open||$('spacePanel').open||e.altKey||e.ctrlKey||e.metaKey||e.target.id==='speedValue')return;
  if(e.code==='KeyP'&&!e.repeat){
   e.preventDefault();e.stopPropagation();
   if(!$('placeList').hidden){drawer(null);menuToggle.focus();return}
