@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Small Infinity · Omokhoje Amu</title>
+  <meta name="description" content="Explore one backyard at five different sizes, from a human to a bacterium. Play the 3D experience and see how a walk across the yard compares to a trip to the Moon.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://omokhoje.com/small-infinity/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Omokhoje Amu">
+  <meta property="og:title" content="Small Infinity · Omokhoje Amu">
+  <meta property="og:description" content="Explore one backyard at five different sizes, from a human to a bacterium. Play the 3D experience and see how a walk across the yard compares to a trip to the Moon.">
+  <meta property="og:image" content="https://omokhoje.com/cover.webp">
+  <meta property="og:image:alt" content="A ladybug beside a dewdrop that reflects an entire house.">
+  <meta property="og:url" content="https://omokhoje.com/small-infinity/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="top wrap">
+  <a href="https://omokhoje.com/" class="logo wordmark" aria-label="Omokhoje Amu home"><svg aria-hidden="true" viewBox="0 0 66 40" fill="none" stroke="currentColor" stroke-width="6.1"><circle cx="18" cy="20" r="14.3"/><circle cx="46.2" cy="20" r="14.3"/><path d="M60.5 4.1v31.8"/></svg><span>Omokhoje Amu</span></a>
+  <nav aria-label="Main"><a class="navlink" href="https://omokhoje.com/#projects">Projects</a><a class="navlink github" href="https://github.com/omokhoje" target="_blank" rel="noopener noreferrer" aria-label="Omokhoje Amu on GitHub (opens in a new tab)">GitHub</a><a class="linkedin" href="https://www.linkedin.com/in/omokhoje/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2q0-2 2-2ZM3.6 9h3.5v11.4H3.6zm1.75-5.7a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 0 0 0-4.1ZM9.3 9v11.4h3.5v-5.6q0-2.95 2.2-2.95 1.9 0 1.9 2.85v5.7h3.55v-6.3q.05-5.4-4.2-5.4-2.4 0-3.55 1.95V9z"/></svg>LinkedIn<span class="sr"> profile for Omokhoje Amu (opens in a new tab)</span></a></nav>
+</header>
+<main id="main" class="wrap detail">
+  <div class="project banner">
+    <img class="photo" src="/cover.webp" alt="A ladybug and a dewdrop reflecting a house, side by side on a sunlit leaf." width="1942" height="809" fetchpriority="high">
+    <div class="copy">
+      <div class="kicker"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="m2.8 6.7 9.2-5.1 9.2 5.1v10.6L12 22.4l-9.2-5.1zM3 6.8l9 5.1 9-5.1M12 12v10"/></svg>Interactive 3D</div>
+      <h1>Small <em>Infinity</em></h1>
+      <p>One backyard. Five body sizes. How far can you go?</p>
+      <div class="actions">
+        <a class="button white" href="/small-infinity/play/"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M4.65 3.4a1.2 1.2 0 0 1 1.8-1L17.3 9a1.2 1.2 0 0 1 0 2L6.45 17.6a1.2 1.2 0 0 1-1.8-1Z"/></svg>Play Small Infinity</a>
+      </div>
+    </div>
+  </div>
+  <div class="story">
+    <section class="essay">
+      <h2>Why I built it</h2>
+      <p>When I think about the distance between stars, I wonder if something living in my backyard faces the same problem. Could the house be close enough to see and still be impossibly far away?</p>
+      <p>In Small Infinity you can stand beside the house and shrink without taking a step. Fly over a blade of grass, climb it as a beetle, then try crossing the same patch of ground at the size of a cell.</p>
+      <p>Open the <strong>Atlas</strong> to find out how far you’d have to travel at your new size to match a human trip to the Moon or Mars.</p>
+    </section>
+    <section class="compare" aria-labelledby="coin">
+      <h2 id="coin">How far across is a penny?</h2>
+      <p>Choose a body size to see how wide the same coin would feel on a human scale.</p>
+      <div role="group" aria-label="Body size" class="bodies">
+        <button data-body="human" aria-pressed="false">Human</button>
+        <button data-body="fly" aria-pressed="false">Fairyfly</button>
+        <button data-body="crawl" aria-pressed="false">Beetle</button>
+        <button data-body="cell" aria-pressed="true">Cell</button>
+        <button data-body="micro" aria-pressed="false">Bacterium</button>
+      </div>
+      <div class="measure">
+        <svg viewBox="0 0 110 110" aria-hidden="true" class="penny">
+          <defs><linearGradient id="copper" x2="1" y2="0.85"><stop stop-color="#F4BB82"/><stop offset=".5" stop-color="#dc8c59"/><stop offset="1" stop-color="#ae5b34"/></linearGradient></defs>
+          <circle cx="55" cy="56" r="51" fill="#9e512d"/>
+          <circle cx="55" cy="53" r="50" fill="url(#copper)" stroke="#b36130" stroke-width="1.5"/>
+          <circle cx="55" cy="53" r="46" fill="none" stroke="#84411f"/>
+          <circle cx="55" cy="53" r="42.5" fill="none" stroke="#8e471f" stroke-dasharray="1 3"/>
+          <text x="55" y="71" fill="#763518" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="51">1¢</text>
+        </svg>
+        <div role="status" aria-atomic="true"><strong id="distance">2.1 miles</strong><span id="lengths">1,905 cell lengths</span></div>
+      </div>
+      <p class="note">The penny is always ¾ inch across. We count how many bodies fit end to end, then replace each with the game’s 5.7-foot human.</p>
+    </section>
+  </div>
+  <section class="start">
+    <div>
+      <h2>Try shrinking in place</h2>
+      <p>Start as a human. Choose <strong>Shrink to cell</strong> and watch the house grow around you. Drag to look up as you shrink.</p>
+      <a class="button dark" href="/small-infinity/play/"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M4.65 3.4a1.2 1.2 0 0 1 1.8-1L17.3 9a1.2 1.2 0 0 1 0 2L6.45 17.6a1.2 1.2 0 0 1-1.8-1Z"/></svg>Play Small Infinity</a>
+    </div>
+    <dl class="keys touchkeys">
+      <div><dt>Walk or turn</dt><dd>Drag the left stick</dd></div>
+      <div><dt>Look around</dt><dd>Swipe the scene</dd></div>
+      <div><dt>Change size</dt><dd>Tap your body name</dd></div>
+      <div><dt>Fly</dt><dd>Choose Fly, then Take off</dd></div>
+      <div><dt>Rise or land</dt><dd>Hold the right arrows</dd></div>
+    </dl>
+    <dl class="keys desktopkeys">
+      <div><dt>Move forward or back</dt><dd><kbd>W</kbd> <kbd>S</kbd></dd></div>
+      <div><dt>Turn left or right</dt><dd><kbd>A</kbd> <kbd>D</kbd></dd></div>
+      <div><dt>Change body</dt><dd><kbd>0</kbd> through <kbd>4</kbd></dd></div>
+      <div><dt>Start or pause shrinking</dt><dd><kbd>K</kbd></dd></div>
+    </dl>
+  </section>
+  <p class="science">A note on perspective — the game gives you a human view at each scale. It compares distances in body lengths. A cell has no eyes, and the model doesn’t simulate how an organism senses its surroundings.</p>
+  <section class="credits" aria-labelledby="credits">
+    <div><h2 id="credits">How I made it</h2>
+    <p>I started with a question about scale and designed the experiments in this garden. I used <a href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank">ChatGPT</a> to help me build the 3D world, write and test the code, and create the cover artwork.</p></div>
+    <a class="button dark project-code" href="https://github.com/omokhoje/small-infinity" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Omokhoje Amu</span><a href="https://www.linkedin.com/in/omokhoje/" rel="noreferrer" target="_blank">LinkedIn<span class="sr"> (opens in a new tab)</span></a></footer>
+<script type="module" src="/small-infinity/compare.js"></script>
+</body>
+</html>
