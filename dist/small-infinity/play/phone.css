@@ -35,13 +35,14 @@
  font:700 13px/1.15 Manrope,sans-serif;white-space:nowrap;border-radius:24px
 }
 .touch-play #hud header :is(#exitGame,#menuToggle,#change) svg {width:17px;height:17px}
-.touch-play #hud header #menuToggle {color:#172d21;background:#ffe1a2}
+.touch-play #hud header #menuToggle {color:var(--pale);background:var(--ink);border:var(--rim)}
 .touch-play #hud header #menuToggle[aria-expanded=true] svg {display:none}
 .touch-play #hud header #menuToggle[aria-expanded=true]::before {content:'×';font-size:21px}
-.touch-play #hud header #sizeToggle {margin-right:auto}
+.touch-play #hud header #sizeToggle {margin-right:auto;color:#122f26;background:#ffdf9f;border-color:#ffe9b9}
 .touch-play #hud header #sizeToggle span {display:grid;gap:2px;text-align:left}
-.touch-play #hud header #sizeToggle small {font:11px/1 Plex,monospace;color:var(--gold)}
-.touch-play #hud header #sizeToggle svg {width:14px;height:14px;color:var(--gold)}
+.touch-play #hud header #sizeToggle b {color:#102d23}
+.touch-play #hud header #sizeToggle small {font:700 11px/1.12 Manrope,sans-serif;color:#35513e}
+.touch-play #hud header #sizeToggle svg {width:15px;height:15px;color:inherit}
 .touch-play #hud header #sizeToggle[aria-expanded=true] {border-color:var(--gold)}
 .touch-play #hud header #sizeToggle[aria-expanded=true] svg {transform:rotate(180deg)}
 .touch-play #hud #change #cameraMode {display:inline}
@@ -63,10 +64,23 @@
 .touch-play #hud #bodyBox .endpoints button {margin:0;min-height:44px;min-width:48px;font-size:12px}
 .touch-play #hud #bodyBox #fixZoom {gap:4px;font-size:13px}
 .touch-play #hud #bodyBox #fixZoom svg {display:block}
-.touch-play #hud #bodyBox #modes {padding:3px;gap:3px}
-.touch-play #hud #bodyBox #modes button {font-size:14px;min-height:44px}
+.touch-play #hud #bodyBox #modes {margin-bottom:12px}
+.touch-play #hud #bodyBox #modes button {font-size:13px;min-height:60px}
+.touch-play #hud :is(#journey kbd,.organismTitle span) {display:none}
 .touch-play #hud #journey {min-height:44px;font-size:14px;padding:6px 14px}
-.touch-play #hud #phonePrompts #journey {width:auto;margin:0;border-radius:24px;gap:12px}
+.touch-play #hud #phonePrompts #journey {
+ width:auto;order:-1;flex:none;gap:7px;justify-content:center;margin:0;border-radius:24px;
+ padding:8px 16px;background:linear-gradient(90deg,#f5ba63 var(--elapsed,0%),#ffdc92 var(--elapsed,0%));
+ box-shadow:0 3px 16px #0b1a1933
+}
+.touch-play #hud #phonePrompts #action {background:var(--ink);color:var(--pale);border:var(--rim)}
+.touch-play #hud #phonePrompts #journey small {margin:0}
+.touch-play #hud #phonePrompts:has(#action:not([hidden])) #journey:not([data-trip]) small {display:none}
+.touch-play #hud #phonePrompts #message {order:-2}
+.touch-play #hud #phonePrompts #action:not([hidden]) {min-width:0;flex:0 1 auto}
+.touch-play #hud #phonePrompts:has(#journey) #action {max-width:calc(100% - 164px)}
+.touch-play #hud #phonePrompts:not(:has(#journey[data-trip])) #action {padding-inline:11px}
+
 .touch-play #hud #leftControls #phoneMenu {
  justify-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;
 }
@@ -204,19 +218,33 @@
  .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #meter .value {font-size:20px}
  .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #meter .equiv {font-size:11px}
 }
-@media(max-width:390px){
+@media(max-width:413px) {
  .touch-play #hud header #change svg {display:none}
- .touch-play #hud header :is(#menuToggle,#change,#sizeToggle) {padding:0 7px;gap:4px}
+ .touch-play #hud header :is(#menuToggle,#change,#sizeToggle) {gap:4px;padding-inline:7px}
+ .touch-play #hud header #sizeToggle small {font-size:10px}
  .touch-play #hud #phoneMenu :is(button.glass,#placesToggle,#carTools button,#cosmicKey,.cosmicTitle) {font-size:13px}
+}
+@media(max-width:380px) {
+ .touch-play #hud #bodyBox #modes button {font-size:12px;padding-inline:2px}
+ .touch-play #hud #phonePrompts #journey {font-size:13px;padding-inline:10px;gap:5px}
+ .touch-play #hud #phonePrompts:has(#journey) #action {max-width:calc(100% - 140px);font-size:12px;padding-inline:7px}
+}
+@media(max-width:374px) {
+ .touch-play #hud header #menuToggle svg,.touch-play #hud header #menuToggle::before {display:none}
+ .touch-play #hud header :is(#menuToggle,#change,#sizeToggle) {font-size:12px;padding-inline:5px}
+ .touch-play #hud header #sizeToggle svg {display:none}
 }
 @media(max-width:355px){
  .touch-play #hud header,.touch-play #hud header nav {gap:4px}
- .touch-play #hud header :is(#sizeToggle,#change,#menuToggle) {font-size:12px;padding:0 6px}
- .touch-play #hud header #menuToggle svg,.touch-play #hud header #menuToggle::before {display:none}
- .touch-play #hud header #sizeToggle small {font-size:10px}
  .touch-play #hud #phoneFlight {width:94px}
  .touch-play #hud #phoneMenu #rate svg {display:none}
- .touch-play #hud #bodyBox #modes button {font-size:13px}
+ .touch-play #hud #bodyBox #modes button {font-size:11px}
+}
+@media(orientation:landscape) and (max-height:370px){
+ .touch-play #hud #leftControls #bodyBox {padding:7px 12px}
+ .touch-play #hud #bodyBox .organismTitle,.touch-play #hud #bodyBox #modes {margin-bottom:4px}
+ .touch-play #hud #bodyBox #modes button {min-height:48px;padding-block:3px;gap:2px}
+ .touch-play #hud #bodyBox #bodyRange {height:32px}
 }
 @media(orientation:landscape) and (max-height:550px){
  .touch-play {--padSize:90px;--top:max(4px,env(safe-area-inset-top,0px));--bottom:max(6px,env(safe-area-inset-bottom,0px))}
