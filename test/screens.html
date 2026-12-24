@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<title>Small Infinity screen checks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#232a29;margin:6px;font:14px system-ui;color:white;display:flex;gap:12px}
+iframe{border:0;flex:none;max-width:none}
+aside{display:flex;flex-direction:column;min-width:180px;gap:8px}
+button{background:white;border:0;padding:10px;border-radius:6px;cursor:pointer}
+output{max-width:240px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<iframe title="Phone preview" width="390" height="680" src="/small-infinity/play/"></iframe>
+<aside>
+<button>320 × 568</button><button>375 × 600</button><button>390 × 680</button><button>393 × 852</button><button>430 × 932</button>
+<button>568 × 320</button><button>667 × 320</button><button>844 × 390</button><button>932 × 430</button>
+<button>1024 × 768</button>
+<button id="measure">Check visible controls</button>
+<output></output>
+</aside>
+<script>
+const frame=document.querySelector('iframe');
+const output=document.querySelector('output');
+function inspect(){
+ const doc=frame.contentDocument, win=frame.contentWindow;
+ const target=[...doc.querySelectorAll('#hud button, #hud input,#pad, #hud a')].filter(node=>{
+  const rect=node.getBoundingClientRect();
+  return rect.width&&rect.height&&win.getComputedStyle(node).visibility==='visible'
+ });
+ const problems=[];
+ for(const el of target){
+  const rect=el.getBoundingClientRect(),name=el.id||el.getAttribute('title')||el.textContent.slice(0,25);
+  if(rect.x<-.5||rect.y<-.5||rect.right>win.innerWidth+.5||rect.bottom>win.innerHeight+.5)problems.push(name+' clipped');
+  const hit=doc.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+  if(!el.contains(hit))problems.push(name+' obstructed by '+(hit?.id||hit?.parentElement?.id||hit?.tagName));
+ }
+ output.value=win.innerWidth+' × '+win.innerHeight+'\n'+target.length+' visible controls\n'+(problems.join('\n')||'Clear')
+}
+for(const btn of document.querySelectorAll('button:not([id])'))btn.onclick=()=>{
+ [frame.width,frame.height]=btn.textContent.split(' × ');output.value='';
+};
+document.getElementById('measure').onclick=inspect;
+</script>
+</html>
