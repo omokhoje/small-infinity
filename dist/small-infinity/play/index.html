@@ -10,7 +10,7 @@
  <meta property="og:image" content="https://omokhoje.com/cover.webp">
  <meta property="og:url" content="https://omokhoje.com/small-infinity/play/">
  <meta name="twitter:card" content="summary_large_image">
- <link rel="stylesheet" href="/small-infinity/play/ui.css"><link rel="stylesheet" href="/small-infinity/play/atlas.css"><link rel="stylesheet" href="/small-infinity/play/phone.css"><link rel="stylesheet" href="/small-infinity/play/intro.css">
+ <link rel="stylesheet" href="/small-infinity/play/ui.css"><link rel="stylesheet" href="/small-infinity/play/atlas.css"><link rel="stylesheet" href="/small-infinity/play/phone.css"><link rel="stylesheet" href="/small-infinity/play/intro.css?v=ac3b81fba238">
  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23122d23'/%3E%3Cpath fill='none' stroke='%23ffd88d' stroke-width='2' d='M22 32C13 24 2 9 9 9C21 9 25 39 36 28C46 18 9 18 9 28C9 40 33 16 35 9C27 8 22 19 22 32Z'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -183,6 +183,6 @@
 <script>
 const fail=()=>{document.querySelector('#load p').textContent="The garden needs WebGL 2. Check that graphics acceleration is on, then reload."}
 if(!document.querySelector('#world').getContext('webgl2',{alpha:false,powerPreference:'high-performance'}))fail()
-else import('/small-infinity/play/game.js').then(()=>import('/small-infinity/play/phone.js')).catch(e=>{console.error(e); document.querySelector('#load p').textContent='Unable to load the garden. Please refresh the page.'})
+else import('/small-infinity/play/game.js?v=fa936b5cb771').then(()=>import('/small-infinity/play/phone.js?v=3a02eb0f169c')).catch(e=>{console.error(e); document.querySelector('#load p').textContent='Unable to load the garden. Please refresh the page.'})
 </script>
 </body></html>

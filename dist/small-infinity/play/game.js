@@ -1,4 +1,4 @@
-import {makeIntro} from './intro.js';
+import {makeIntro} from './intro.js?v=aeb15f3aae43';
 import {imperial,measureMM,meters,bodyText,speedText,num,foot} from './units.js';
 import {makeClimber} from './climb.js';
 import {makeRig} from './rig.js';
