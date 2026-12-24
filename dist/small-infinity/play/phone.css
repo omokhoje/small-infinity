@@ -214,8 +214,17 @@
 .touch-play #hud #marker[hidden] {display:none}
 .touch-play #load p {max-width:86vw}
 
+/* Keep the home exit in the original logo space on compact screens. */
+@media(max-width:680px), (orientation:landscape) and (max-height:550px) {
+ .touch-play #hud header .brand {display:none}
+ .touch-play #exitGame {font-size:13px;padding:0 11px;gap:5px}
+ .touch-play #exitGame .exitDetail {display:none}
+}
+@media(max-width:430px), (orientation:landscape) and (max-height:550px) and (max-width:845px) {
+ .touch-play #exitGame {width:44px;flex-direction:column;gap:1px;padding:0;font-size:12px;border-radius:14px}
+ .touch-play #exitGame svg {width:17px;height:17px}
+}
 @media(max-width:600px) {
- .touch-play #hud header .brand span {display:none}
  .touch-play #hud header nav {flex:1;justify-content:flex-end}
  .touch-play #hud #leftControls #journey small,.touch-play #hud #leftControls #journey svg {display:none}
  .touch-play #hud #leftControls #journey.running small {display:block}
@@ -233,9 +242,10 @@
 }
 @media(max-width:380px) {
  .touch-play #hud header nav,.touch-play #hud #leftControls,.touch-play #hud #phoneSticks {gap:4px}
- .touch-play #hud header #change {min-width:86px}
+ .touch-play #hud header {gap:4px}
+ .touch-play #hud header #change {min-width:84px}
  .touch-play #hud header #change svg,.touch-play #hud header #guide svg {display:none}
- .touch-play #hud header :is(#change,#guide) {padding:0 9px;font-size:12px}
+ .touch-play #hud header :is(#change,#guide) {padding:0 6px;font-size:12px}
  .touch-play #hud #leftControls :is(#placesToggle,#sizeToggle,#journey) {font-size:12px;gap:2px;padding:0 3px}
  .touch-play #hud #leftControls #sizeToggle small {font-size:10px}
  .touch-play #hud #bottom,.touch-play #hud #bottom #atlasDock {gap:7px}
@@ -278,7 +288,6 @@
  .touch-play #hud:has(#flightPanel[hidden]) {--flightWidth:-8px}
  .touch-play #hud header {grid-area:1/1;gap:5px;justify-content:flex-start}
  .touch-play #hud header nav {gap:5px;justify-content:flex-start}
- .touch-play #hud header .brand span {display:none}
  .touch-play #hud header #change {font-size:12px;min-width:96px;padding:0 9px}
  .touch-play #hud header #guide {padding:0 10px;font-size:12px}
  .touch-play #hud header #guide svg,.touch-play #hud header #change svg {display:none}
@@ -325,7 +334,6 @@
 @media(orientation:landscape) and (max-height:550px) and (max-width:750px) {
  .touch-play #hud header :is(#guide,#change) {padding:0 6px;min-width:0}
  .touch-play #hud header nav,.touch-play #hud header {gap:4px}
- .touch-play #hud header .brand svg {width:36px}
  .touch-play #hud #leftControls :is(#sizeToggle,#journey,#placesToggle) {padding:0 2px}
  .touch-play #hud #leftControls #placesToggle svg:last-child {display:none}
  .touch-play #hud #leftControls #sizeToggle small {font-size:10px}
@@ -336,6 +344,8 @@
 }
 @media(orientation:landscape) and (max-height:550px) and (max-width:640px) {
  .touch-play {--padSize:85px;--toolWidth:88px;--flightWidth:94px}
+ .touch-play #hud header nav,.touch-play #hud header {gap:3px}
+ .touch-play #hud header #change {padding:0 2px;letter-spacing:-.02em}
  .touch-play #hud header #guide {font-size:0;width:44px}
  .touch-play #hud header #guide span {display:none}
  .touch-play #hud header #guide svg {display:block}

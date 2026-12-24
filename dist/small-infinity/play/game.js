@@ -100,19 +100,25 @@ function focusPoint(i,out){
  else if(d<.05&&i!==11)out.copy(site.p);
  return d
 }
+const overCarRoof=()=>target===11&&p.y>1350&&abs(p.x-carX)<1000&&abs(p.z-carZ)<650;
+// At contact the nearest point can be directly underneath the player.
+// Use the same bearing for the action and its label, even on the roof.
+function landmarkBearing(aim){
+ const dx=aim.x-p.x,dz=p.z-aim.z;
+ return overCarRoof()||hypot(dx,dz)<=.00001?drive.yaw:Math.atan2(dx,dz)
+}
 function faceLandmark(animate=false){
  if(target<0||fixed||grip.active||sensing||wide)return;
  const aim=vec(),gap=focusPoint(target,aim);
- const dx=aim.x-p.x,dz=p.z-aim.z,flat=hypot(dx,dz);
- const fromYaw=yaw,fromPitch=pitch,fromBearing=drive.yaw;
- const dir=flat>.00001?Math.atan2(dx,dz):drive.yaw;
+ const flat=hypot(aim.x-p.x,p.z-aim.z);
+ const fromYaw=yaw,fromPitch=pitch;
  let tilt=clamp(Math.atan2(aim.y-p.y-.42*size,flat),-.93,air?.79:.26);
  const [sx,sz,bearing]=sites[target].start;
  if(hypot(p.x-sx,p.z-sz)<.01&&!air&&target!==13){
   face(bearing);
   tilt=[.02,.15,-.06,.065,-.065,.08,.13,.09,.04,.04,-.17,.065,.065,.015][target]
  }else{
-  face(dir);
+  face(landmarkBearing(aim));
   if(gap<size*.2&&target>4)tilt=-.18;
   if(target===4&&!air)tilt=-.065;
   if(target===11&&size<.02&&p.z<carZ+877&&p.y<0)tilt=.22
@@ -120,9 +126,7 @@ function faceLandmark(animate=false){
  if(target===10&&nearTest(p.x,p.z)){face(0);tilt=-.17}
  if(target===9&&p.x===3900&&p.z===-4681){face(0);tilt=.04}
  if(target===11&&p.x===carX-1360&&p.z===carZ+854){face(0);tilt=.22}
- if(target===11&&p.y>1350&&abs(p.x-carX)<1000&&abs(p.z-carZ)<650){
-  face(fromBearing);tilt=-.24
- }
+ if(overCarRoof())tilt=-.24;
  if(target===13&&size>=260&&hypot(p.x-sx,p.z-sz)<.01){face(bearing);tilt=.015}
  pitch=tilt;zoom=2.37;rested=false;
  if(animate&&!reduced.matches&&(abs(angleDiff(yaw,fromYaw))>.06||abs(tilt-fromPitch)>.06)){
@@ -163,7 +167,7 @@ function cancelPan(){
 function turnedAway(){
  if(target<0)return false;
  focusPoint(target,targetPoint);
- return abs(angleDiff(Math.atan2(targetPoint.x-p.x,p.z-targetPoint.z),yaw))>.7
+ return abs(angleDiff(landmarkBearing(targetPoint),yaw))>.7
 }
 function lookHigh(){
  if(atFeet()){toggleGroundLook();return}
@@ -181,7 +185,7 @@ function lookHigh(){
  }
  if(wide||sensing||grip.active||!scenic(target))return;
  dive=null;
- let toPitch=basePitch,toYaw=baseYaw;
+ let toPitch=basePitch;
  if(!lookingUp){
   basePitch=pitch;baseYaw=yaw;
   const site=sites[target],aim=site.p.clone();
@@ -192,12 +196,14 @@ function lookHigh(){
   else if(target===9)aim.set(3800,12000,-5400);
   else if(target===8)aim.set(620,742,-2220);
   else aim.y+=site.offset;
-  toYaw=Math.atan2(aim.x-p.x,p.z-aim.z);
+  // Face handles horizontal aiming. Look up only tilts the view, even
+  // when the map pin is off to one side or below a hovering fly.
   const eye=p.y+eyeHeight(size/sizes.fly)*size/sizes.fly;
-  toPitch=clamp(Math.atan2(aim.y-eye,hypot(aim.x-p.x,aim.z-p.z)),-1.53,1.535)
+  const elevation=Math.atan2(aim.y-eye,hypot(aim.x-p.x,aim.z-p.z));
+  toPitch=min(1.535,max(.56,pitch+.45,elevation))
  }
  lookingUp=!lookingUp;follow=settling=false;rested=false;
- pan={t:performance.now(),y:yaw,k:pitch,toPitch,delta:angleDiff(toYaw,yaw),duration:lookingUp?950:700}
+ pan={t:performance.now(),y:yaw,k:pitch,toPitch,delta:0,duration:lookingUp?950:700}
 }
 function panTick(){
  if(!pan)return;
@@ -1174,7 +1180,7 @@ function hud(){
    if(ground){
     label=s.name+' · '+measureMM(s.size);
     details=groundView?.close?'Select a smaller body to shrink here':'Inspect or change body to see it up close'
-   }else if(target===11&&p.y>1350&&abs(p.x-carX)<1000&&abs(p.z-carZ)<650&&size<5){
+   }else if(overCarRoof()&&size<5){
     const h=surface(p.x,p.z,p.y);
     const clearance=max(0,p.y-h);
     label=air?'Above car roof · '+measureMM(clearance):'On car roof · '+measureMM(p.y+5)+' high';

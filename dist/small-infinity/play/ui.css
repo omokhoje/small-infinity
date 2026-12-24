@@ -16,6 +16,20 @@ svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-linecap:round;st
 #hud{pointer-events:none;text-shadow:0 1px 7px #13251baa}
 #hud button,#pad{pointer-events:all}
 header{position:absolute;inset:max(env(safe-area-inset-top),clamp(21px,3.55vh,44px)) var(--gutter) auto;display:flex;align-items:center;justify-content:space-between}
+.gameHome{display:flex;align-items:center;gap:16px;white-space:nowrap}
+#exitGame{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 15px;pointer-events:auto;touch-action:manipulation;
+ border-radius:24px;border:1px solid #ffffffa8;background:#fff9e9;color:#102e26;box-shadow:0 2px 12px #051b1b29;
+ text-shadow:none;text-decoration:none;font:700 14px/1.1 Manrope,Arial,sans-serif}
+#exitGame svg{width:19px;height:19px;stroke-width:2}
+#exitGame:hover,#exitGame:focus-visible{background:#fff}
+#exitGame:active{background:var(--gold)}
+@media(max-width:1150px){
+ #exitGame .exitDetail{display:none}
+ .gameHome{gap:11px}
+}
+@media(max-width:990px){
+ .gameHome .brand svg{display:none}
+}
 .brand{display:flex;align-items:center;gap:12px;font:normal clamp(26px,2.36vw,40px)/1 var(--serif);letter-spacing:-.04em}
 .brand svg{width:50px;height:45px;color:var(--gold);filter:drop-shadow(0 1px 4px #31331380)}
 .brand i{font-weight:400}
