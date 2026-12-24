@@ -2,8 +2,9 @@ import {before, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {boot} from './harness.mjs';
 
-export const covered = ['introNext','introSkip','introMap','data-do'];
+export const covered = ['introNext','introSkip','introMap','resumeIntro','replayIntro','data-do'];
 const preference='smallInfinityIntroV1';
+const checkpoint=()=>JSON.parse(win.localStorage.getItem('smallInfinityIntroProgress'));
 let $,doc,win,g,click,key,tick,pointer,doorstep;
 before(async()=>{
   ({$,doc,win,game:g,click,key,tick,pointer}=await boot({width:390,height:844,touch:true,firstVisit:true}));
@@ -56,6 +57,7 @@ test('A first visit starts at the house and reserves keyboard input for the intr
   tap('#introSkip');
   assert.ok(!$('intro').open);
   assert.equal(win.localStorage.getItem(preference),'done');
+  assert.equal(checkpoint(),null);
   key('KeyW');tick(.18);key('KeyW','keyup');tick(.35);
   assert.ok(g.dist>0,'Walking resumes immediately after skipping');
 });
@@ -90,6 +92,11 @@ test('The guided shrink pauses in place and relates cell body lengths to a Moon 
   assert.deepEqual([g.dist,g.tripMeters],trip);
   assert.equal(g.size,.01);
   assert.equal($('journeyText').textContent,'Grow to human');
+  assert.equal(checkpoint(),null);
+  tap('#menuToggle');
+  assert.ok($('resumeIntro').closest('[hidden]'));
+  assert.equal($('replayIntro').closest('[hidden]'),null);
+  tap('#menuToggle');
 });
 
 test('The final map opens the lighthouse comparison at cell scale, leaving the player at the house',()=>{
@@ -102,17 +109,29 @@ test('The final map opens the lighthouse comparison at cell scale, leaving the p
   assert.equal($('objectPick').value,'beacon');
   assert.equal(doc.querySelector('#atlas [data-size][aria-pressed=true]').dataset.size,'0.01');
   assert.equal(win.localStorage.getItem(preference),'done');
+  assert.equal(checkpoint().step,'moon');
+  tap('#panel [data-do="resumeIntro"]');
+  assert.ok(!$('panel').open);
+  step('moon',/explore as a cell/i);
+  tap('#introMap');
   click('#closePanel');tick(.05);
   assert.equal(g.size,.01);
   assert.deepEqual(g.p.toArray(),doorstep);
+  assert.equal(checkpoint().step,'moon');
+  tap('#menuToggle');tap('#resumeIntro');
+  assert.ok($('phoneMenu').hidden);
+  step('moon',/explore as a cell/i);
+  tap('#introNext');
+  assert.equal(checkpoint(),null);
 });
 
-test('Skip and Escape stop a guided shrink at the current size without opening Help',()=>{
+test('Save & exit and Escape stop a guided shrink at the current size without opening Help',()=>{
   for(const exit of ['skip','escape']){
     replay();
     win.localStorage.removeItem(preference);
     tap('#introNext');tick(1,.2);
     const size=g.size;
+    assert.match($('introSkip').textContent,/save & exit/i);
     if(exit==='skip')tap('#introSkip');
     else key('Escape','keydown',{target:$('introNext')});
     tick(.5);
@@ -121,6 +140,8 @@ test('Skip and Escape stop a guided shrink at the current size without opening H
     assert.equal(g.size,size);
     assert.deepEqual(g.p.toArray(),doorstep);
     assert.equal(win.localStorage.getItem(preference),'done');
+    assert.equal(checkpoint().step,'shrink');
+    assert.ok(Math.abs(checkpoint().time-1)<1e-6);
   }
 });
 
@@ -137,4 +158,55 @@ test('Replay resets a different landmark and supports K to start, pause and resu
   shortcut();assert.ok(g.size<size);
   tap('#introSkip');
   assert.deepEqual([g.dist,g.tripMeters],trip);
+});
+
+test('Menu resumes the saved shrink at the house after a detour and can restart from human height',()=>{
+  tap('#menuToggle');
+  for(const id of ['resumeIntro','replayIntro'])assert.ok($('phoneMenu').contains($(id)));
+  tap('#replayIntro');
+  assert.ok($('phoneMenu').hidden);
+  step('house',/shrink to cell/i);
+  assert.equal(checkpoint(),null);
+  assert.match($('introSkip').textContent,/skip intro/i);
+  assert.deepEqual([g.mode,g.size,g.trip],['human',1750,null]);
+  tap('#introNext');tick(5.375,.25);
+  const saved={time:g.trip.t,size:g.size,count:$('introCount').textContent};
+  tap('#introSkip');
+  assert.equal(checkpoint().step,'shrink');
+  assert.ok(Math.abs(checkpoint().time-saved.time)<1e-6);
+  tap('#menuToggle');tap('#guide');tap('[data-do="tour2"]');
+  tick(30,1);assert.equal(g.target,4);
+  const trip=[g.dist,g.tripMeters];
+  tap('#menuToggle');tap('#resumeIntro');
+  assert.ok($('phoneMenu').hidden&&!$('panel').open);
+  step('shrink',/pause/i);
+  assert.ok(Math.abs(g.trip.t-saved.time)<1e-6);
+  assert.ok(Math.abs(g.size-saved.size)<1e-6);
+  assert.equal($('introCount').textContent,saved.count);
+  tick(.25);assert.ok(g.size<saved.size);
+  assert.deepEqual([g.dist,g.tripMeters],trip);
+  tap('#introSkip');tap('#menuToggle');tap('#replayIntro');
+  step('house',/shrink to cell/i);
+  assert.equal(checkpoint(),null);
+  assert.match($('introSkip').textContent,/skip intro/i);
+  assert.deepEqual([g.mode,g.size,g.trip],['human',1750,null]);
+  tap('#introSkip');
+});
+
+test('The cell and Moon explanations can be left and resumed independently',()=>{
+  replay();
+  tap('#introNext');tick(18.1,.25);
+  for(const [name,label] of [['cell',/compare with the moon/i],['moon',/explore as a cell/i]]){
+    step(name,label);
+    tap('#introSkip');
+    assert.equal(checkpoint().step,name);
+    tap('#sizeToggle');tap('[data-mode="human"]');tick(.1);
+    assert.equal(g.mode,'human');
+    tap('#menuToggle');tap('#resumeIntro');
+    step(name,label);
+    assert.deepEqual([g.mode,g.size,g.trip],['cell',.01,null]);
+    tap('#introNext');
+  }
+  assert.ok(!$('intro').open);
+  assert.equal(checkpoint(),null);
 });
