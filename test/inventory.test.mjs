@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {JSDOM} from 'jsdom';
 const read=path=>readFileSync(path,'utf8');
 const root='dist/small-infinity/play/';
@@ -36,6 +37,16 @@ test('Every control in the game has an assigned behavioral test suite',()=>{
  assert.ok(seen.size>=68);
  console.log('Controls and control families tracked:',seen.size)
 });
+test('Returning players load matching intro, menu and game resources',()=>{
+ // Update the intro import first, then the game entry when a dependency changes.
+ const version=name=>name+'?v='+createHash('sha256').update(readFileSync(root+name)).digest('hex').slice(0,12);
+ const intro=version('intro.js');
+ assert.ok(read(root+'game.js').includes("from './"+intro+"'"),'Update game.js to import '+intro);
+ for(const file of ['game.js','phone.js','intro.css']){
+  const url='/small-infinity/play/'+version(file);
+  assert.ok(html.includes(url),'Update index.html to use '+url)
+ }
+});
 test('Stable game entry, local dependencies, touch styles and unique IDs',()=>{
  const ids=[...doc.querySelectorAll('[id]')].map(e=>e.id);
  assert.equal(new Set(ids).size,ids.length);
@@ -43,7 +54,7 @@ test('Stable game entry, local dependencies, touch styles and unique IDs',()=>{
  assert.equal(doc.querySelector('a.brand').getAttribute('href'),'/small-infinity/');
  for(const node of doc.querySelectorAll('[src],link[rel=stylesheet]')){
   const path=node.getAttribute('src')||node.getAttribute('href');
-  if(path.startsWith('/'))assert.ok(existsSync('dist'+path),path)
+  if(path.startsWith('/'))assert.ok(existsSync('dist'+new URL(path,'https://omokhoje.com').pathname),path)
  }
  for(const name of ['game.js','phone.css','phone.js'])assert.ok(html.includes(name)&&existsSync(root+name),name);
  assert.ok(!existsSync('dist/check-phones.html'),'Remove the temporary layout fixture before deploying');
