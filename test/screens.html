@@ -22,7 +22,7 @@ const frame=document.querySelector('iframe');
 const output=document.querySelector('output');
 function inspect(){
  const doc=frame.contentDocument, win=frame.contentWindow;
- const target=[...doc.querySelectorAll('#hud button, #hud input,#pad, #hud a')].filter(node=>{
+ const target=[...doc.querySelectorAll('#intro button, #hud button, #hud input,#pad, #hud a')].filter(node=>{
   const rect=node.getBoundingClientRect();
   return rect.width&&rect.height&&win.getComputedStyle(node).visibility==='visible'
  });
