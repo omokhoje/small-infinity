@@ -1,0 +1,13 @@
+{
+  "name": "small-infinity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/run.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
