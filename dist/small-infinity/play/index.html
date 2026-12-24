@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#15291e"><meta name="description" content="Start at human height and shrink in place to the size of a single cell. Test what you can see and reach, then compare your journey to cosmic distances.">
+ <title>Small Infinity · From cell to sky</title>
+ <link rel="canonical" href="https://omokhoje.com/small-infinity/play/">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Play Small Infinity · From cell to sky">
+ <meta property="og:description" content="Shrink from a human to a single cell in one 3D garden. Discover how far the same journey feels at different scales.">
+ <meta property="og:image" content="https://omokhoje.com/cover.webp">
+ <meta property="og:url" content="https://omokhoje.com/small-infinity/play/">
+ <meta name="twitter:card" content="summary_large_image">
+ <link rel="stylesheet" href="/small-infinity/play/ui.css"><link rel="stylesheet" href="/small-infinity/play/atlas.css"><link rel="stylesheet" href="/small-infinity/play/phone.css">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23122d23'/%3E%3Cpath fill='none' stroke='%23ffd88d' stroke-width='2' d='M22 32C13 24 2 9 9 9C21 9 25 39 36 28C46 18 9 18 9 28C9 40 33 16 35 9C27 8 22 19 22 32Z'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="cellIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="10" cy="11" r="3"/><circle cx="16" cy="15" r=".7"/><circle cx="7" cy="15" r=".4"/></symbol>
+<symbol id="microIcon" viewBox="0 0 24 24"><rect x="5" y="3" rx="5" width="10" height="16" transform="rotate(35 10 11)"/><path d="M11 17c5 3 4-5 7-2s1 7 5 6M10 9l-2 3"/></symbol>
+<symbol id="wings" viewBox="0 0 58 48">
+<g stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+<path id="half" d="M28 24C24 12 10 1 4.7 6.6S15.1 22 27 24C13 21 2 30 7 34.8S24 32 28 24ZM27 24Q14 10 4 6.8M27 24Q17 26 6.7 35M28 20Q26 13 22 11M28 27Q24 33 21 41"/>
+<use href="#half" transform="translate(58 0) scale(-1 1)"/>
+<ellipse cx="29" cy="31" rx="1.6" ry="8.9" fill="currentColor"/><circle cx="29" cy="19" r="1.4" fill="currentColor"/>
+</g></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6.5-2-10-1v14c4-1 7-.7 10 1 3-1.7 6-2 10-1V5c-3.5-1-7-1-10 1v14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7.7 8.2C7.7 2.9 16 2.7 16 7.8c0 3.9-4 3.4-4 6.4M12 18.8v.2" stroke-width="2.1"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="scale" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse rx="11.5" ry="5.8" cx="12" cy="12" transform="rotate(-39 12 12)"/><circle cx="19.5" cy="5" r="1.6" fill="currentColor"/></symbol>
+<symbol id="human" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="m4 8 6 1h4l6-1m-10 1 .5 5L8 22m6-13-.5 5 2.5 8"/></symbol>
+<symbol id="distance" viewBox="0 0 24 24"><circle cx="5" cy="17.5" r="2.6"/><circle cx="18.5" cy="6" r="2.6"/><path d="M7.6 17.5H18a3 3 0 1 0 0-6H7A2.75 2.75 0 0 1 7 6h8.9"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 2C10.5 9.5 9 11 2 12c7 1 8 2 10 10 1.6-8 2.5-8.5 10-10-7-1.3-8.7-2.8-10-10Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M4 15l8-7 8 7"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C9 7 5.3 10.7 5.3 15a6.7 6.7 0 1 0 13.4 0C18.7 10.7 15 7 12 2Z"/><path d="M8.3 15c0 1.5.95 2.7 2 3"/></symbol>
+<symbol id="beetle" viewBox="0 0 24 24"><path d="M9 6C9 1 15 1 15 6m-10 5-3-2m17 2 3-2M5 15l-3 2m17-2 3 2M12 6v15"/><ellipse cx="12" cy="13.5" rx="7.4" ry="8"/><circle cx="9" cy="12" r=".65"/><circle cx="15" cy="12" r=".65"/><circle cx="9" cy="16.7" r=".65"/><circle cx="15" cy="16.7" r=".65"/></symbol>
+<symbol id="flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M9 6a3 3 0 0 1 6 0 3 3 0 0 1 4 4 3 3 0 0 1 0 5 3 3 0 0 1-4 4 3 3 0 0 1-6 0 3 3 0 0 1-4-4 3 3 0 0 1 0-5 3 3 0 0 1 4-4Z"/></symbol>
+<symbol id="seed" viewBox="0 0 24 24"><path d="M17 2 12 11 3 7m9 4 10-5M9 2l3 9L7 21m-1-1 2-3"/></symbol>
+<symbol id="penny" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M15 9a4.1 4.1 0 1 0 0 6m-3-9v12"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="16.5" cy="7.5" r="5.6"/><path d="m12.6 11.6-10 10m2-2 2 2m1-5 2 2"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M3 21l1-5L18 2l4 4L8 20ZM5 15l4 4m6-14 4 4"/></symbol>
+<symbol id="mug" viewBox="0 0 24 24"><path d="M3 6h14v10c0 7-14 7-14 0ZM17 8h2c5 0 4 8-2 7M5 9h10"/></symbol>
+<symbol id="table" viewBox="0 0 24 24"><path d="m5 6 14 0m-17 8h20M9 6 4 20M15 6l5 14"/></symbol>
+<symbol id="tree" viewBox="0 0 24 24"><path d="M12 22v-9M9 16c-7 2-9-7-4-9 0-5 6-6 8-4 5-2 7 2 6 5 6 5 0 10-4 8m-3 1-3-5m3 2 3-4"/></symbol>
+<symbol id="gate" viewBox="0 0 24 24"><path d="M3 19h6V7H3zm12 0h6V7h-6zM3 11h6m6 0h6M12 3v3m0 4v3m0 4v3"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="M3 17H2v-6l4-1 4-5h7l3 6 2 1v5h-2m-11 0h6M6 10h13M13 6v4"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 10v11h14V10m-9 11v-7h4v7M16 5V3h3v5"/></symbol>
+<symbol id="fence" viewBox="0 0 24 24"><path d="M3 21V6l2-3 2 3v15Zm7 0V6l2-3 2 3v15Zm7 0V6l2-3 2 3v15ZM1 9h2m4 0h3m4 0h3m4 0h2M1 16h2m4 0h3m4 0h3m4 0h2"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3m-4 5v3"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+</defs></svg>
+<canvas id="world" tabindex="0" aria-label="3D garden. Move forward with W, turn with A or D, back up with S, drag to look, hold Space to fly up and C to descend."></canvas>
+<div id="signal" hidden><div><svg><use href="#pin"/></svg><p>Directional light</p><strong id="signalValue"></strong><p class="signalHelp">Turn to find the strongest signal. This view shows a light reading without a picture.</p></div></div>
+<div id="vignette"></div>
+<div id="hud">
+ <header><a class="brand" href="/small-infinity/" title="Back to Small Infinity project" aria-label="Back to Small Infinity project"><svg aria-hidden="true"><use href="#wings"/></svg><span>Small <i>Infinity</i></span></a>
+  <div id="compass"><div id="marks"></div><b></b></div>
+  <nav><button class="glass" id="change" aria-keyshortcuts="V" title="Third person · Switch to first person (V)"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3z"/></svg><span id="cameraMode">Third person</span><kbd>V</kbd></button>
+  <button class="glass" id="guide" aria-label="Explore" title="Guided experiences (G)"><svg><use href="#book"/></svg><span>Explore</span><em hidden id="found">0/14</em></button>
+  <button class="circle glass" id="sound" title="Turn sound on" aria-label="Turn sound on"><svg><use href="#muted"/></svg></button>
+  <button class="circle glass" id="helpBtn" title="Controls and settings (H)" aria-label="Controls and settings"><svg><use href="#help"/></svg></button>
+  <button class="circle glass" id="full" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button></nav>
+ </header>
+ <div id="leftControls"><section id="bodyBox" class="glass">
+  <div class="row"><label for="bodyRange">Body size</label><output id="bodyNumber" title="thou means thousandths of an inch. µin means millionths of an inch." for="bodyRange">5.7 ft</output></div>
+  <input id="bodyRange" type="range" min="0" max="200" value="200" step="0.01" aria-label="Body size from 39.4 microinches to 5.7 feet">
+  <div class="endpoints"><button id="cellEnd" title="Bacterial scale (4)">39.4 µin</button><button id="fixZoom" title="Lock camera distance for body comparisons (Z)" aria-pressed="false"><svg><use href="#lock"/></svg>Fixed zoom</button><button id="humanEnd">5.7 ft</button></div>
+  <div id="modes"><button data-mode="human" title="Human · 5.7 ft (0)">Human</button><button data-mode="fly" title="Fairyfly · 19.7 thou (1)">Fly</button><button data-mode="crawl" title="Beetle · 13.3 thou (2)">Crawl</button><button data-mode="cell" title="Single cell · 393.7 µin (3)">Cell</button></div>
+  <button id="journey" title="Play or pause the change in body size (K)"><svg viewBox="0 0 20 20"><path id="playShape" d="M5 3L16 10L5 17Z"/></svg><span id="journeyText">Shrink to cell</span><small id="journeyTime">18 s</small></button>
+  <div id="lab" hidden><button id="cross"><svg><use href="#gate"/></svg>Try the crossing</button><button id="sense" title="Compare normal view with light sensing" aria-label="Light sensing"><svg><use href="#eye"/></svg><span>Sense</span></button></div>
+ </section>
+ <section id="places" class="glass">
+  <button id="placesToggle" aria-expanded="false" aria-controls="placeList"><svg><use href="#pin"/></svg>Landmarks<svg><use href="#chev"/></svg></button>
+  <div id="quick"></div><div id="placeList" hidden></div>
+ </section></div>
+ <div id="rightControls"><div id="toolset">
+  <button id="out" class="glass" title="Pull back one level (O)"><svg><use href="#zoom"/></svg><span id="viewText">Pull back</span></button>
+  <button id="normal" class="glass" hidden>Body view</button>
+  <button id="upLook" class="glass" title="Look up or ahead (U)" hidden>Look up</button>
+  <button id="rate" class="glass" title="Choose travel speed (F)" aria-controls="speedPicker" aria-expanded="false" popovertarget="speedPicker"><svg><use href="#clock"/></svg><span>1×</span></button>
+ </div>
+ <div id="flightPanel" hidden><div><b id="gait">Walking</b><span id="velocity"></span></div><button id="takeoff">Take off</button></div>
+ <div id="carTools" hidden><button id="roof" hidden title="Hover just above the car roof">Above roof</button><button id="carRun" title="Fly the car length">Fly the car length</button></div>
+ </div>
+ <button id="free" hidden>Move clear <kbd>B</kbd></button>
+ <div id="trueScale" hidden><span id="sizeCaption"></span><i></i></div>
+ <button id="readout" class="glass" hidden></button>
+ <div id="locate" hidden><i></i><span>You</span></div>
+ <div id="focusRing" aria-hidden="true" hidden></div>
+ <button id="marker" hidden><span class="tag glass"><svg><use href="#pin"/></svg><span id="mName"></span><span id="mRange"></span></span><i></i><b></b></button>
+ <div id="message" role="status" hidden></div>
+ <button id="action" hidden></button>
+ <div id="bottom">
+  <button id="meter" title="Compare your journey to human and cosmic distances"><span class="label"><svg><use href="#distance"/></svg>Distance traveled</span>
+   <span class="value"><span id="total">0</span> <small id="tripUnit">ft</small></span>
+   <span class="equiv"><svg><use href="#human"/></svg><strong id="humanDist">0 ft</strong> at human scale</span>
+  </button>
+  <div id="tips">
+   <span><span class="keys"><kbd>W</kbd><kbd>S</kbd></span>Move</span>
+   <span><span class="keys"><kbd>A</kbd><kbd>D</kbd></span>Turn</span>
+   <span><svg><use href="#mouse"/></svg>Drag to look</span>
+   <span id="ascend"><kbd>Space</kbd><span id="flyLabel">Fly</span></span>
+   <span id="descend" hidden><kbd>C</kbd>Down</span>
+  </div>
+  <div id="atlasDock">
+  <button id="map" aria-label="Open distance atlas" title="Explore the map and star chart (M)"><canvas id="radar" width="360" height="360"></canvas><span>N</span><b id="miniText">Yard map</b></button>
+  <button id="cosmicKey" aria-label="Compare human trips to the Moon and Mars at different sizes" title="Compare distances to the Moon, Mars, Sun and Proxima Centauri">
+   <b class="cosmicTitle">Space distances <i>↗</i></b>
+   <span class="quickGrid">
+    <small>To</small><small>Human trip</small><small id="tripKind">Cell trip</small>
+    <span class="planetName"><canvas width="64" height="64" id="moonMini"></canvas>Moon</span><span id="moonHuman"></span><b id="moonTrip"></b>
+    <span class="planetName"><canvas width="64" height="64" id="marsMini"></canvas>Mars<small class="nearMars">min</small></span><span id="marsHuman"></span><b id="marsTrip"></b>
+   </span>
+  </button>
+  </div>
+ </div>
+ <div id="mobile">
+  <div id="pad" aria-label="Steer left and right, move forward and back"><div></div></div>
+  <button id="rise" class="glass circle" aria-label="Rise"><svg><use href="#up"/></svg></button><button id="fall" class="glass circle" aria-label="Descend"><svg><use href="#up"/></svg></button>
+ </div>
+</div>
+<form id="speedPicker" popover="auto" aria-label="Travel speed">
+ <div class="row"><b>Travel speed</b><button type="button" id="speedClose" aria-label="Close speed selector"><svg><use href="#close"/></svg></button></div>
+ <div id="pacePresets">
+  <button type="button" data-speed="0.1">0.1×</button><button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="1">1×</button><button type="button" data-speed="2">2×</button><button type="button" data-speed="10">10×</button><button type="button" data-speed="100">100×</button><button type="button" data-speed="1000">1,000×</button><button type="button" data-speed="10000">10,000×</button>
+ </div>
+ <input id="speedScale" type="range" min="-1000" max="4000" step="1" aria-label="Travel speed multiplier">
+ <div id="paceCustom"><label for="speedValue">Custom</label><input id="speedValue" type="number" inputmode="decimal" min="0.1" max="10000" step="any" required><span>×</span><button id="applySpeed" type="submit">Apply</button></div>
+ <p>1× is normal speed. Flight eases near objects. <span class="keyboardOnly">Hold Shift to override the slowdown.</span></p>
+</form>
+<dialog id="spacePanel" aria-label="Space journeys"></dialog>
+<dialog id="panel"><div class="panelTop"><div id="tabs"><button data-tab="explore">Explore</button><button data-tab="guide">Places</button><button data-tab="map">Atlas</button><button data-tab="scale">Scale</button><button data-tab="help">Controls</button></div><button aria-label="Close" id="closePanel"><svg><use href="#close"/></svg></button></div><section id="contents"></section></dialog>
+<div id="load"><svg><use href="#wings"/></svg><span>Small <i>Infinity</i></span><p>Entering the garden…</p></div>
+<script>
+const fail=()=>{document.querySelector('#load p').textContent="The garden needs WebGL 2. Check that graphics acceleration is on, then reload."}
+if(!document.querySelector('#world').getContext('webgl2',{alpha:false,powerPreference:'high-performance'}))fail()
+else import('/small-infinity/play/game.js').then(()=>import('/small-infinity/play/phone.js')).catch(e=>{console.error(e); document.querySelector('#load p').textContent='Unable to load the garden. Please refresh the page.'})
+</script>
+</body></html>

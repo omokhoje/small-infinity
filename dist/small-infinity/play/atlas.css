@@ -1,0 +1,289 @@
+/* Keep persistent tools available. Show experiments on demand. */
+#places:not(:has([aria-expanded=true])) #quick{display:none}
+#placesToggle{background:#122c27ba;color:var(--pale);padding-block:11px}
+#placesToggle:is(:hover,[aria-expanded=true]){color:var(--gold);background:#1e392d}
+#placesToggle svg:first-child{color:var(--gold)}
+#guide{background:#ffe3a3;color:#122b1e;border-color:#ffebbbad}
+#guide:hover{background:#ffedc5;color:#122b1e}
+#guide span{display:inline}
+#map #miniText{position:absolute;bottom:-13px;border-radius:22px;background:#102b27;border:1px solid #ede2b67d;font-size:13px;padding:5px 11px;white-space:nowrap;font-weight:700;color:var(--gold)}
+#map #miniText::after{content:' ↗';font-size:13px}
+#map:hover #miniText{background:#183e36}
+#map span{top:-20px}
+.panelTop button:focus-visible{outline-offset:-3px}
+#panel{width:min(584px,94vw);max-height:92dvh}
+#panel[data-page=map]{width:min(926px,96vw);background:#102723}
+#panel[data-page=map]:has(.sky){background:linear-gradient(125deg,#081627,#0d2632 75%,#0b2028)}
+#panel[data-page=map]:has(.sky) .panelTop{background:#0c202c}
+#panel[data-page=map] #contents{padding:18px 26px 14px}
+#panel[data-page=explore]{width:min(610px,94vw)}
+#panel[data-page=explore] #contents{padding:22px 25px}
+#tour .label{font-size:11.5px;letter-spacing:1.9px;margin-bottom:7px}
+#tour h2{margin-bottom:0;font-size:32px}
+#tour p{font-size:14px;margin:6px 0 14px}
+.chapter{display:flex;width:100%;gap:15px;padding:13px 14px;text-align:left;justify-content:flex-start;border:1px solid #fff0;border-bottom-color:#f7ffdb21}
+.chapterNum{font:12px Plex,monospace;color:#bed3c8}
+.chapter svg{width:26px;height:26px;color:#ffd584}
+.chapter b,.chapter small{display:block}
+.chapter small{font-size:13px;line-height:1.46;color:#bcd1c6;margin-top:2px}
+.chapter i{font:25px Georgia;color:#efd48f;margin-left:auto}
+.chapter[aria-current],.chapter:hover{background:linear-gradient(90deg,#fede8e17,#ffce6e0c);border-color:#ffdc905b;border-radius:13px}
+.chapter[aria-current] b,.chapter:hover b{color:var(--gold)}
+#atlas{font-size:14px}
+#atlas .atlasHeader,.pickLine,.atBody,.chartRow,.atlasActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#atlas .atlasHeader{margin-bottom:15px}
+#atlas h2{margin:0;font-size:31px}
+.mapChoices{display:flex;gap:3px;border-radius:13px;background:#020c1757;padding:4px}
+.mapChoices button{border-radius:10px;font-weight:700;font-size:14px;min-height:34px;padding:6px 15px;white-space:nowrap;flex:auto}
+.mapChoices button[aria-pressed=true],#atlas .atlasActions button:first-child{background:var(--gold);color:#102722}
+.mapGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(310px,1fr);grid-template-rows:auto auto;align-items:center;gap:10px 24px}
+.mapLeft{grid-area:1/1}
+#starMap{display:block;width:100%;max-width:min(49dvh,470px);margin:auto;cursor:pointer;aspect-ratio:1;touch-action:pan-y}
+#mapKey{max-width:430px;margin:3px auto 0;font-size:12px;line-height:1.46;text-align:center;color:#b8d1d8}
+.atlasCard{grid-area:1/2/3/3;min-width:0;border-radius:19px;border:1px solid #c3ecf22e;background:linear-gradient(140deg,#f0fafb0d,#020b174f);padding:18px}
+.astroKicker,.atBody{color:#bbdacf;font:11px Plex,monospace;letter-spacing:1.15px;text-transform:uppercase}
+.pickLine{margin:6px 0 13px;gap:5px}
+#atlas #objectPick{color:var(--pale);padding:4px 0;background:transparent;min-width:0;flex:1;font:25px/1.18 var(--serif);border:0;border-radius:0;text-overflow:ellipsis;cursor:pointer}
+#objectPick optgroup,#objectPick option{font:15px Manrope;color:#fbfcf5;background:#102a33}
+.pickLine button{background:#e2fffe0d;border-radius:50%;border:1px solid #d5fafc30;width:32px;height:32px;font:24px/1 Georgia;flex-shrink:0}
+.pickLine button:hover,.chartLink:hover{background:#b7ffff18}
+#farArt,#skyArt{display:grid;place-items:center;position:relative;border-radius:13px;overflow:hidden;isolation:isolate}
+#farArt canvas{width:100%;aspect-ratio:620/360;display:block;cursor:grab;touch-action:none}
+#farArt canvas:active{cursor:grabbing}
+#farArt span{position:absolute;bottom:7px;right:7px;background:#061422ab;color:#fff;font-size:11px;padding:4px 8px;pointer-events:none;border-radius:14px}
+#skyArt{background:radial-gradient(ellipse at 50% 60%,#173345,#091427 70%);height:162px}
+#skyArt canvas{width:146px;height:146px}
+#skyArt i{width:112px;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fffce5,#ffdb81 51%,#f69025);box-shadow:0 0 42px #ffaa36a8}
+.astroValue{margin:14px 0 10px;color:#ffdd91;font:29px/1.18 var(--serif);letter-spacing:-.4px}
+.astroValue small{font:13px Manrope;display:block;color:#bad1d4;letter-spacing:0;margin-bottom:3px}
+.chartRow{padding:9px 0;font-size:13px;color:#bfd1d6;border-top:1px solid #c5f7ff20}
+.chartRow b{text-align:right;color:#f9faf2;font:13px Plex,monospace}
+#stats p{font-size:14px;color:#d2e0dc;margin:8px 0;line-height:1.5}
+.chartLink,.atlasActions button{font-weight:700;font-size:14px;padding:10px 14px;border-radius:14px;color:#ffdd91;border:1px solid #ffdd916b}
+.chartLink{width:100%;margin-top:4px}
+.atlasActions{justify-content:start;margin-top:14px}
+.mapSizes{grid-area:2/1;padding:6px 0 0}
+.atBody{padding:0 4px 7px;text-transform:none;font-size:12px;min-height:23px}
+.atBody button{color:var(--gold);font:700 13px Manrope}
+#spotlight{line-height:1.4;font-size:13px;text-align:center;margin:8px 0 1px;color:#d6e9e7}
+#spotlight b{color:var(--gold);margin-right:6px}
+#atlasHow{scroll-margin-top:75px;border-top:1px solid #c9e8ed30;margin-top:16px;padding:0 8px}
+#atlasHow summary{padding:13px 0 5px;color:var(--gold);cursor:pointer;font-weight:700}
+#atlasHow p{max-width:710px;font-size:15px}
+@media(max-height:790px) and (min-width:741px){
+ #panel[data-page=map] #contents{padding-block:12px}
+ #atlas .atlasHeader{margin-bottom:6px}
+ #starMap{max-width:min(46dvh,380px)}
+ #farArt canvas{max-width:min(100%,240px);border-radius:12px}
+ #farArt span{right:14%}
+ .atlasCard{padding:13px 16px}
+ .astroValue{margin:10px 0 6px;font-size:24px}
+ .chartRow{padding:6px 0}
+ #atlasHow{margin-top:9px}
+ #atlasHow summary{padding-top:8px}
+ .chapter{padding:9px 12px}
+}
+@media(max-width:850px){
+ .mapChoices button{padding:6px 9px;font-size:13px}
+ .mapGrid{column-gap:15px}
+}
+@media(max-width:740px){
+ #panel[data-page=map]{width:min(515px,95vw)}
+ #panel[data-page=map] #contents{padding:14px}
+ #atlas .atlasHeader{display:block;margin-bottom:6px}
+ #atlas h2{font-size:26px;margin-bottom:10px}
+ .mapGrid{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .mapSizes{order:1}
+ .atlasCard{order:2;padding:14px}
+ #starMap{max-width:min(44dvh,410px)}
+ #mapKey{font-size:12px}
+ .mapChoices button{padding:5px;font-size:13px}
+ #atlas #objectPick{font-size:23px}
+ #map #miniText{font-size:11px;padding:3px 6px;bottom:-10px}
+ #map #miniText::after{display:none}
+}
+@media(max-width:575px){
+ .panelTop{padding:0 12px;gap:4px}
+ #tabs{gap:14px}
+ #tabs button{font-size:13px}
+ #closePanel{width:28px;height:28px}
+ #tour h2{font-size:25px}
+ #panel[data-page=explore] #contents{padding:16px 14px}
+ #tour .chapter{gap:10px;padding:10px 8px}
+ #guide{gap:5px;font-size:13px}
+}
+@media(max-width:420px){
+ #tabs{gap:9px}
+ #tabs button{font-size:12px}
+ #guide svg{display:none}
+ .mapChoices button{padding:4px 3px;font-size:12px}
+ .atBody{letter-spacing:.45px}
+ #tour .chapterNum{display:none}
+}
+@media(max-width:365px){
+ #tabs{gap:8px}
+ #tabs button{font-size:11px}
+ .panelTop{padding-inline:8px}
+}
+
+/* Keep the two nearest space references legible alongside the compass. */
+#atlasDock{display:flex;align-items:center;gap:17px}
+#cosmicKey{display:grid;gap:6px;background:linear-gradient(126deg,#102d32ef,#0c1e2df5);border:1px solid #d3ead64a;border-radius:17px;padding:10px 14px 12px;box-shadow:0 5px 20px #041d1536;color:#f3f6f4;line-height:1.3}
+#cosmicKey:hover{border-color:#ffdc90cf;background:#122e3a}
+.cosmicTitle{font-size:14px;display:flex;align-items:center;justify-content:space-between;color:var(--gold)}
+.cosmicTitle i{font:18px/1 Manrope}
+.quickGrid{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:5px 12px;font:12px Plex,monospace;text-align:right}
+.quickGrid small{font:12px Manrope;color:#bfdbd9}
+.quickGrid small:first-child{text-align:left}
+.quickGrid b{color:#ffde91;font-weight:500}
+.planetName{display:flex;align-items:center;gap:6px;color:var(--pale);font:700 13px Manrope;white-space:nowrap}
+.planetName canvas{display:block;width:22px;height:22px}
+#atlasDock #map{width:clamp(110px,8.6vw,138px);flex-shrink:0}
+#map #miniText{font-size:12px;padding:4px 8px}
+#meter{min-width:0}
+#meter .value{font-size:clamp(32px,3.3vw,58px)}
+#meter .equiv{flex-wrap:wrap;max-width:246px;row-gap:0}
+.endpoints button{white-space:nowrap}
+#bodyBox .endpoints button{font-size:11px}
+@media(min-width:901px) and (max-width:1540px){
+ #tips{margin-left:0;gap:13px;font-size:13px;left:calc(50% - 66px)}
+ #tips>span,#tips>button{gap:5px}
+ #tips kbd{font-size:12px;min-width:21px;padding:0 4px}
+}
+@media(max-width:1330px){
+ #atlasDock{gap:13px}
+ #cosmicKey{padding:9px 11px}
+ .quickGrid{font-size:11px;column-gap:8px}
+ #atlasDock #map{width:99px}
+ #meter .equiv{max-width:195px;font-size:12px}
+}
+@media(min-width:901px) and (max-width:1210px){
+ #tips{left:50%;bottom:-39px}
+ #bottom{bottom:55px}
+}
+@media(max-width:900px){
+ #atlasDock #map{width:90px}
+ #cosmicKey .quickGrid{font-size:11px}
+}
+@media(max-width:680px), (pointer:coarse) and (max-width:990px){
+ #map #miniText{font-size:11px;padding:3px 7px}
+ #atlasDock{gap:9px}
+ #atlasDock #map{width:74px}
+ #cosmicKey{padding:9px 10px}
+ #meter .value{font-size:31px}
+ #meter .equiv{max-width:172px}
+}
+@media(max-width:612px){
+ #atlasDock{flex-direction:row-reverse;gap:9px}
+ #atlasDock #map{width:66px}
+ #atlasDock #map>span{display:none}
+ #cosmicKey{padding:7px 6px;background:#0a2130e8;border-radius:13px;width:79px}
+ #cosmicKey .cosmicTitle{font-size:11px;gap:1px;line-height:1.25}
+ #cosmicKey .cosmicTitle i{font-size:13px}
+ #meter{max-width:calc(100% - 162px)}
+ #meter .label{font-size:10px;gap:5px;letter-spacing:.5px}
+ #meter .value{font-size:clamp(24px,7.4vw,31px)}
+ #meter .equiv{font-size:11px}
+ #hud:has(#upLook:not([hidden])) #action{bottom:max(105px,13.5%)}
+ .quickGrid{display:none}
+ #bodyBox .endpoints button{font-size:10px}
+ #bodyBox #fixZoom{gap:2px}
+ #bodyBox #fixZoom svg{display:none}
+}
+@media(max-width:360px){
+ #atlasDock #map{width:54px}
+ #atlasDock{gap:6px}
+ #meter{max-width:calc(100% - 143px)}
+ #meter .label svg{display:none}
+ #cosmicKey{width:72px;padding-inline:5px}
+ #cosmicKey .cosmicTitle i{display:none}
+}
+@media(max-height:530px){
+ #atlasDock{margin-left:auto;position:absolute;right:64px;bottom:-5px}
+ #cosmicKey{padding:6px 9px}
+ .cosmicTitle{font-size:11px;gap:5px}
+ #cosmicKey .quickGrid{display:none}
+}
+
+/* A shared scale selector keeps the two columns directly comparable. */
+#panel[data-page=map]{width:min(1040px,96vw)}
+#panel[data-page=map] #contents{padding:17px 24px 14px}
+#atlas .mapSizes{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;margin:0 0 14px;border-block:1px solid #e3f7ff2b}
+#atlas .atBody{padding:0 6px;font:14px Manrope;letter-spacing:0;flex:1;gap:8px;justify-content:flex-start}
+#mapReset{text-decoration:underline;text-underline-offset:3px}
+#atlas .mapGrid{grid-template-columns:minmax(0,1.05fr) minmax(404px,1fr);grid-template-rows:auto 1fr;gap:13px 23px;align-items:start}
+#atlas .mapLeft{grid-area:1/1/3/2;align-self:center}
+#atlas .atlasCard{grid-area:2/2;padding:14px 17px 15px;align-self:stretch}
+#atlas .spaceCompare{grid-area:1/2;background:linear-gradient(122deg,#173746a3,#142c39a6);border-radius:17px;padding:13px 12px 10px;border:1px solid #acd7fe35}
+.spaceCompare :is(.compareHead,button){display:grid;width:100%;grid-template-columns:1fr 1.13fr 1.09fr;align-items:center;gap:5px;text-align:right;padding:5px 8px;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+.spaceCompare .compareHead{font-weight:700;color:#b8d6dc;font-size:13px;padding-top:0}
+.spaceCompare .compareHead span:first-child{text-align:left}
+.spaceCompare .planetName{font-size:14px;gap:8px}
+.spaceCompare .planetName canvas{width:29px;height:29px}
+.spaceCompare button{border-radius:9px;color:#f9f9f1}
+.spaceCompare button[aria-pressed=true]{background:#effbff14;box-shadow:inset 3px 0 #ffdb8b}
+.spaceCompare button:hover{background:#f6fffe20}
+.spaceCompare strong,#compareKind{color:var(--gold)}
+#unitStory{margin:5px 6px 0;border-top:1px solid #c2eae43d;padding:8px 1px 0;font-size:13px;line-height:1.45;color:#c8dddc}
+#unitStory b{color:white;white-space:nowrap}
+#atlas .pickLine{margin:2px 0 6px}
+#atlas .astroValue{font-size:25px;margin:5px 0 10px}
+#atlas .chartRow{padding:5px 0}
+#atlasCard.hasArt #artwork{float:right;margin:3px 0 5px 14px;width:34%}
+#atlas #skyArt{height:auto;aspect-ratio:1.34;background:none}
+#atlas #skyArt canvas{width:100%;max-width:96px;height:auto}
+#atlas #skyArt i{width:60%}
+#atlas #farArt canvas{height:auto;max-width:none;object-fit:cover;aspect-ratio:1.45}
+#atlas #farArt span{bottom:0;right:0;font-size:10px}
+#atlas #stats p,#atlas #stats .chartRow{clear:both}
+#atlas #stats p{margin:7px 0;font-size:13px;line-height:1.42}
+#atlas .atlasActions{margin-top:9px}
+#atlas .chartLink,#atlas .atlasActions button{padding:8px 11px}
+#atlas #mapKey{font-size:13px;line-height:1.45}
+#atlas #spotlight{padding:9px 0;margin-top:9px;border-top:1px solid #dffffe26}
+#atlasHow{margin-top:11px}
+@media(min-width:741px) and (max-width:920px){
+ #atlas .mapGrid{grid-template-columns:1fr 376px;gap:11px}
+ #atlas .spaceCompare{padding:11px 6px}
+ #panel[data-page=map] #contents{padding:14px}
+ .spaceCompare :is(.compareHead,button){font-size:13px}
+ #atlas .atBody{font-size:12px}
+ #atlas .mapChoices button{padding-inline:8px}
+}
+@media(min-width:741px) and (max-height:810px){
+ #panel[data-page=map] #contents{padding-block:10px}
+ #atlas .mapSizes{padding-block:4px;margin-bottom:9px}
+ .spaceCompare button{padding-block:3px}
+ .spaceCompare .planetName canvas{width:24px;height:24px}
+ #atlas .atlasCard{padding:12px 14px}
+ #atlas .astroValue{margin-top:0;font-size:22px;margin-bottom:5px}
+ #atlas #skyArt canvas{max-width:75px}
+ #atlas #starMap{max-width:min(51dvh,404px)}
+ #atlas #mapKey,#atlas #spotlight{font-size:12px}
+}
+@media(max-width:740px){
+ #panel[data-page=map]{width:min(535px,96vw)}
+ #panel[data-page=map] #contents{padding:12px}
+ #atlas .mapGrid{gap:10px}
+ #atlas .mapSizes{display:block;margin-bottom:10px;padding:6px 0}
+ #atlas .mapSizes .atBody{justify-content:space-between;font-size:13px;margin-bottom:3px}
+ #atlas .spaceCompare{width:100%;padding:10px 6px}
+ #atlas .mapLeft{width:100%}
+ #atlas .mapChoices button{font-size:13px;padding:4px}
+ .spaceCompare :is(.compareHead,button){padding:5px 4px;gap:2px;font-size:13px}
+ .spaceCompare .planetName{font-size:13px;gap:5px}
+ .spaceCompare .planetName canvas{width:22px;height:22px}
+ #atlas #objectPick{font-size:22px}
+}
+@media(max-width:420px){
+ #atlas .mapChoices button{font-size:12px;padding-inline:3px}
+ #atlas .spaceCompare :is(.compareHead,button){font-size:12px;grid-template-columns:.87fr 1.08fr 1fr}
+ .spaceCompare .planetName{font-size:12px;gap:4px}
+ .spaceCompare .planetName canvas{width:17px;height:17px}
+ #unitStory{font-size:12px}
+ #atlas #objectPick{font-size:19px}
+}
+
+.orbitNote{display:block;margin:5px 6px 0;color:#adcad3;font-size:12px}
+.quickGrid .nearMars{font:10px Manrope;color:#bfd5dc;margin-left:-3px}
+@media(max-width:420px){.orbitNote{font-size:11px}}
