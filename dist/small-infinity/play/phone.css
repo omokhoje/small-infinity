@@ -1,108 +1,111 @@
-/* These rules only apply while phone.js has grouped the original controls. */
+/* These rules are scoped to the compact layout assembled by phone.js. */
 .touch-play {
- --top:max(6px,env(safe-area-inset-top,0px));
+ --top:max(8px,env(safe-area-inset-top,0px));
  --left:max(10px,env(safe-area-inset-left,0px));
  --right:max(10px,env(safe-area-inset-right,0px));
- --bottom:max(10px,env(safe-area-inset-bottom,0px));
- --stack:clamp(5px,1dvh,10px);
- --padSize:clamp(94px,13dvh,116px);
- --thumbs:max(96px,var(--padSize));
- --dock:54px;
- --ink:#0a231ff2;
+ --bottom:max(12px,env(safe-area-inset-bottom,0px));
+ --padSize:clamp(90px,12dvh,108px);
+ --ink:#0a231fe6;
  --rim:1px solid #f8ffe841;
- -webkit-text-size-adjust:100%;
- text-size-adjust:100%;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
 .touch-play body {touch-action:auto}
 .touch-play :is(#hud,dialog,#speedPicker) {
- -webkit-tap-highlight-color:transparent;
- -webkit-touch-callout:none;
+ -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none
 }
+/* Keep the projection origin fixed, including on notched screens. */
 .touch-play #hud {
- /* Projection coordinates for markers and object reticles use the entire
-    viewport, so protect the controls with padding rather than moving the HUD. */
  inset:0;padding:var(--top) var(--right) var(--bottom) var(--left);
  width:100%;height:100%;height:100dvh;
  display:grid;grid-template-columns:minmax(0,1fr);
- grid-template-rows:44px 44px auto minmax(0,1fr) auto var(--thumbs) var(--dock);
- row-gap:var(--stack);
+ grid-template-rows:44px auto minmax(0,1fr) auto auto;row-gap:8px
 }
 .touch-play #hud :is(.glass,#toolset button,#flightPanel,#carTools,#map) {
- -webkit-backdrop-filter:none;backdrop-filter:none;
+ -webkit-backdrop-filter:none;backdrop-filter:none
 }
-.touch-play #hud .glass {background-color:#0a231fe6;border:var(--rim)}
-.touch-play #hud :is(header,#leftControls,#bottom,#phonePrompts,#phoneStatus,#phoneSticks) {
+.touch-play #hud .glass {background-color:var(--ink);border:var(--rim)}
+.touch-play #hud :is(header,#phonePrompts,#phoneStatus,#phoneSticks) {
  position:relative;inset:auto;width:100%;min-width:0;grid-column:1;z-index:2
 }
-.touch-play #hud header {grid-row:1;gap:6px;justify-content:space-between}
-.touch-play #hud header nav {gap:6px}
-.touch-play #hud header .brand {height:44px;gap:6px;font-size:22px}
-.touch-play #hud header .brand svg {display:block;width:42px;height:38px}
-.touch-play #hud :is(#full,#compass,#tips,#found,#change kbd,#mobile,#rightControls) {display:none}
-.touch-play #hud header :is(#change,#guide,#sound,#helpBtn) {
- position:static;min-width:44px;height:44px;gap:6px;padding:0 11px;
- font-size:13px;white-space:nowrap;border-radius:25px
+.touch-play #hud header {grid-row:1;gap:6px}
+.touch-play #hud :is(.brand,#full,#compass,#tips,#found,#change kbd,#mobile,#rightControls,.exitDetail) {display:none}
+.touch-play #hud header nav {gap:6px;flex:1;justify-content:flex-end}
+.touch-play #hud header :is(#exitGame,#menuToggle,#sizeToggle,#change) {
+ position:static;min-width:44px;height:44px;gap:6px;padding:0 12px;
+ font:700 13px/1.15 Manrope,sans-serif;white-space:nowrap;border-radius:24px
 }
-.touch-play #hud header :is(#sound,#helpBtn) {width:44px;padding:0}
-.touch-play #hud header #guide {color:#172d21;background:#ffe3a3}
-.touch-play #hud header #change {min-width:109px;border-color:#ffdd9977}
-.touch-play #hud #change svg {width:17px}
+.touch-play #hud header :is(#exitGame,#menuToggle,#change) svg {width:17px;height:17px}
+.touch-play #hud header #menuToggle {color:#172d21;background:#ffe1a2}
+.touch-play #hud header #menuToggle[aria-expanded=true] svg {display:none}
+.touch-play #hud header #menuToggle[aria-expanded=true]::before {content:'×';font-size:21px}
+.touch-play #hud header #sizeToggle {margin-right:auto}
+.touch-play #hud header #sizeToggle span {display:grid;gap:2px;text-align:left}
+.touch-play #hud header #sizeToggle small {font:11px/1 Plex,monospace;color:var(--gold)}
+.touch-play #hud header #sizeToggle svg {width:14px;height:14px;color:var(--gold)}
+.touch-play #hud header #sizeToggle[aria-expanded=true] {border-color:var(--gold)}
+.touch-play #hud header #sizeToggle[aria-expanded=true] svg {transform:rotate(180deg)}
 .touch-play #hud #change #cameraMode {display:inline}
-.touch-play #hud button:active {filter:brightness(1.25)}
+.touch-play #hud button:active {filter:brightness(1.2)}
+/* Both disclosures use the same space directly below the toolbar. */
 .touch-play #hud #leftControls {
- grid-row:2;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr) minmax(0,1.08fr);
- display:grid;gap:6px;z-index:6;
+ position:absolute;inset:calc(var(--top) + 52px) var(--right) auto var(--left);
+ width:auto;display:grid;grid-template-columns:minmax(0,1fr);z-index:6;pointer-events:none
 }
-.touch-play #hud #leftControls :is(#sizeToggle,#journey,#placesToggle) {
- margin:0;min-width:0;width:100%;height:44px;border-radius:14px;
- font:700 13px/1.2 Manrope,sans-serif;letter-spacing:0;gap:5px;
- padding:0 5px;justify-content:center;pointer-events:auto
-}
-.touch-play #hud #leftControls :is(#sizeToggle,#placesToggle){background:var(--ink);border:var(--rim)}
-.touch-play #hud #leftControls :is(#sizeToggle,#placesToggle) svg:last-child {width:14px;height:14px;color:var(--gold)}
-.touch-play #hud #leftControls #placesToggle svg:first-child {display:none}
-.touch-play #hud #leftControls #sizeToggle span {display:grid;gap:2px;text-align:left}
-.touch-play #hud #leftControls #sizeToggle small {font:11px/1.05 Plex,monospace;color:var(--gold)}
-.touch-play #hud #leftControls #sizeToggle[aria-expanded=true] svg {transform:rotate(180deg)}
-.touch-play #hud #leftControls #journey {color:#14271e}
-.touch-play #hud #leftControls #journey svg {width:13px;height:13px}
-.touch-play #hud #leftControls #journey small {font:12px Plex,monospace;margin:0}
-.touch-play #hud #leftControls #journeyText {white-space:nowrap}
-.touch-play #hud #places {overflow:visible;position:static;border:0;background:none;box-shadow:none;min-width:0}
-.touch-play #hud #bodyBox,.touch-play #hud #quick,.touch-play #hud #placeList {
- position:absolute;top:calc(100% + 6px);width:min(100%,362px);background:#0b251ffb;
- pointer-events:auto;overscroll-behavior:contain;touch-action:pan-y
-}
-.touch-play #hud #bodyBox {
- left:0;padding:13px 12px;border:var(--rim);border-radius:17px;
- max-height:calc(100dvh - var(--top) - var(--bottom) - 94px - var(--stack));
- overflow-y:auto
+.touch-play #hud #leftControls :is(#phoneMenu,#bodyBox) {
+ position:static;width:min(100%,356px);max-height:calc(100dvh - var(--top) - var(--bottom) - 52px);
+ padding:12px;background:#0b251ffb;border:var(--rim);border-radius:19px;
+ box-shadow:0 12px 36px #04161155;pointer-events:auto;
+ overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;text-shadow:none
 }
 .touch-play #hud #bodyBox :is(.row,.row output){font-size:16px}
 .touch-play #hud #bodyRange {height:40px;margin:0;touch-action:none}
 .touch-play #hud #bodyRange::-webkit-slider-thumb {height:22px;width:22px;margin-top:-9.5px}
-.touch-play #hud #bodyBox .endpoints button {
- margin:0;min-height:42px;min-width:48px;font-size:12px;
-}
+.touch-play #hud #bodyBox .endpoints button {margin:0;min-height:44px;min-width:48px;font-size:12px}
 .touch-play #hud #bodyBox #fixZoom {gap:4px;font-size:13px}
 .touch-play #hud #bodyBox #fixZoom svg {display:block}
 .touch-play #hud #bodyBox #modes {padding:3px;gap:3px}
 .touch-play #hud #bodyBox #modes button {font-size:14px;min-height:44px}
-.touch-play #hud #places #quick {
- right:0;height:65px;padding:4px 3px;box-shadow:0 10px 22px #00171340;
- border-radius:16px 16px 0 0;border:var(--rim);border-bottom:none;
+.touch-play #hud #journey {min-height:44px;font-size:14px;padding:6px 14px}
+.touch-play #hud #phonePrompts #journey {width:auto;margin:0;border-radius:24px;gap:12px}
+.touch-play #hud #leftControls #phoneMenu {
+ justify-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;
 }
-.touch-play #hud #places:has(#placesToggle[aria-expanded=true]) #quick {display:flex}
-.touch-play #hud #places #quick button {font-size:14px}
-.touch-play #hud #places #placeList {
- right:0;top:calc(100% + 71px);border:var(--rim);border-radius:0 0 16px 16px;
- max-height:calc(100dvh - var(--top) - var(--bottom) - 159px - var(--stack));
- box-shadow:0 15px 20px #00171345;border-top:none
+.touch-play #hud #leftControls #phoneMenu :is(#toolset,#carTools) {
+ grid-column:1/-1;width:100%;max-width:none;display:flex;padding:0;gap:7px;
+ align-items:stretch;flex-flow:row nowrap;background:none;border:none
 }
+.touch-play #hud #phoneMenu :is(#toolset,#carTools) button {flex:1}
+.touch-play #hud #phoneMenu #places {position:static;width:100%;border:0;border-radius:12px;box-shadow:none;background:none}
+.touch-play #hud #phoneMenu :is(button.glass,#placesToggle,#carTools button,#cosmicKey) {
+ display:flex;justify-content:center;align-items:center;gap:6px;width:100%;min-width:0;
+ font:700 14px/1.2 Manrope,sans-serif;text-align:center;
+ min-height:48px;height:auto;padding:7px 5px;border:1px solid #c5f4da24;
+ border-radius:12px;color:#fffdf4;background:#ffffff0e;box-shadow:none
+}
+.touch-play #hud #phoneMenu button svg {display:block;width:17px;height:17px;color:var(--gold)}
+.touch-play #hud #phoneMenu #placesToggle svg:last-child {margin:0;width:13px}
+.touch-play #hud #leftControls #phoneMenu #guide {background:#ffe0a1;color:#132a21}
+.touch-play #hud #phoneMenu #guide svg {color:inherit}
+.touch-play #hud #phoneMenu #places:has(#placesToggle[aria-expanded=true]) {grid-column:1/-1}
+.touch-play #hud #phoneMenu #places:has(#placesToggle[aria-expanded=true])~* {display:none}
+.touch-play #hud #places #quick {display:none}
+.touch-play #hud #places:has(#placesToggle[aria-expanded=true]) #quick {display:flex;padding:6px 0}
+.touch-play #hud #places #quick button {min-height:46px;font-size:14px}
+.touch-play #hud #places #placeList {max-height:none;overflow:visible;padding:0 4px}
 .touch-play #hud #placeList button {min-height:47px;font-size:14px}
 .touch-play #hud #placeList small {font-size:12px}
+.touch-play #hud #phoneMenu #rate::before {content:'Speed'}
+.touch-play #hud #phoneMenu #rate svg {order:-1}
+.touch-play #hud #phoneMenu #rate::after {display:none}
+.touch-play #hud #phoneMenu #rate span {color:var(--gold);font:12px Plex,monospace}
+.touch-play #hud #phoneMenu #helpBtn::after {content:'Help'}
+.touch-play #hud #phoneMenu #sound::after {content:'Sound off'}
+.touch-play #hud #phoneMenu #sound[aria-pressed=true]::after {content:'Sound on'}
+.touch-play #hud #phoneMenu #cosmicKey .cosmicTitle {white-space:normal;font-size:14px;line-height:1.2}
+.touch-play #hud #phoneMenu :is(.quickGrid,.cosmicTitle i) {display:none}
+.touch-play #hud:has(#leftControls > :not([hidden])) :is(#phoneStatus,#phonePrompts,#phoneSticks,#marker) {visibility:hidden}
 .touch-play #hud #phoneStatus {
- grid-row:3;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center
+ grid-row:2;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center
 }
 .touch-play #hud #phoneStatus #readout {
  position:static;inset:auto;transform:none;border-radius:14px;
@@ -111,16 +114,16 @@
 }
 .touch-play #hud #phoneStatus #readout strong {font-size:14px}
 .touch-play #hud #phoneStatus #readout span {font-size:12px}
-.touch-play #hud #phoneStatus :is(#carTools,#lab) {
+.touch-play #hud #phoneStatus #lab {
  margin:0;width:auto;max-width:100%;display:flex;align-items:stretch;
  gap:0;padding:0;background:var(--ink);border:var(--rim);border-radius:15px;overflow:hidden;
 }
-.touch-play #hud #phoneStatus :is(#carTools,#lab) button {
+.touch-play #hud #phoneStatus #lab button {
  min-height:42px;font-size:13px;padding:4px 12px;flex:auto
 }
 .touch-play #hud #phoneStatus #lab #cross[hidden]+#sense {border:0}
 .touch-play #hud #phonePrompts {
- grid-row:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+ grid-row:4;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
  gap:6px;text-align:center
 }
 .touch-play #hud #phonePrompts :is(#message,#free,#trueScale,#action) {
@@ -133,7 +136,7 @@
 .touch-play #hud #phonePrompts #message {font-size:13px;padding:7px 11px;background:#0c241dec}
 .touch-play #hud #phonePrompts #trueScale {white-space:normal;overflow:hidden;font-size:12px}
 .touch-play #hud #phoneSticks {
- grid-row:6;display:flex;justify-content:flex-end;align-items:center;gap:8px;
+ grid-row:5;display:flex;align-items:center;gap:clamp(6px,2.6vw,18px)
 }
 .touch-play #hud #pad {
  flex:none;position:relative;inset:auto;transform:none;
@@ -152,15 +155,6 @@
  background-repeat:no-repeat
 }
 .touch-play #hud #pad:active {border-color:var(--gold);background:#082521cb}
-.touch-play #hud #phoneSticks #toolset {
- display:grid;gap:6px;width:min(33%,127px);max-width:none;
- pointer-events:none;justify-content:stretch;grid-template-columns:minmax(0,1fr)
-}
-.touch-play #hud #phoneSticks #toolset button {
- width:100%;min-height:44px;padding:5px 8px;line-height:1.18;font-size:13px;gap:5px;
-}
-.touch-play #hud #phoneSticks #toolset button svg {width:15px}
-.touch-play #hud #phoneSticks #toolset #upLook {grid-row:1;border-color:#f9d58c99}
 .touch-play #hud #phoneFlight {
  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:44px 46px;gap:6px;
  width:clamp(94px,26vw,118px);flex:none;
@@ -179,182 +173,68 @@
 .touch-play #hud #phoneFlight #fall svg {transform:rotate(180deg)}
 .touch-play #hud #phoneFlight button:is(#rise,#fall):active {background:#ffe0a1;color:#142d22}
 .touch-play #hud #bottom {
- grid-row:7;display:flex;align-items:center;justify-content:space-between;gap:9px
+ position:static;display:flex;flex:1;min-width:0;align-items:center;
+ justify-content:space-between;gap:8px
 }
 .touch-play #hud #bottom #meter {
- position:static;max-width:none;min-width:0;gap:0;overflow:hidden;
- flex:1;min-height:44px;justify-content:center
+ position:static;min-width:0;max-width:none;gap:2px;flex:1;min-height:44px;
+ justify-content:center;align-items:flex-start;text-shadow:0 1px 4px #041b15
 }
-.touch-play #hud #bottom #meter .label {font-size:11px;letter-spacing:0;gap:4px}
+.touch-play #hud #bottom #meter .label {font:10px Plex,monospace;letter-spacing:.5px}
 .touch-play #hud #bottom #meter .value {font-size:clamp(21px,6.3vw,26px);letter-spacing:-.4px}
-.touch-play #hud #bottom #meter .equiv {font-size:11px;white-space:nowrap;display:block}
+.touch-play #hud #bottom #meter .equiv {font-size:12px;white-space:normal;line-height:1.25;display:block}
 .touch-play #hud #bottom #meter svg {display:none}
-.touch-play #hud #bottom #rate {
- border-radius:30px;font:13px Plex,monospace;min-height:44px;gap:6px;padding:5px 10px;white-space:nowrap
-}
-.touch-play #hud #bottom #rate svg {width:16px;height:16px;color:var(--gold)}
-.touch-play #hud #bottom #atlasDock {position:static;gap:9px;flex-direction:row;align-items:center}
-.touch-play #hud #atlasDock #map {width:48px;aspect-ratio:1;display:flex}
-.touch-play #hud #atlasDock #map span,.touch-play #hud #atlasDock #miniText,
-.touch-play #hud #cosmicKey .quickGrid,.touch-play #hud #cosmicKey .cosmicTitle i {display:none}
-.touch-play #hud #atlasDock #cosmicKey {width:84px;min-height:44px;padding:3px 6px;border-radius:14px}
-.touch-play #hud #atlasDock #cosmicKey .cosmicTitle {
- justify-content:center;font-size:12px;text-align:center;white-space:normal;
-}
-.touch-play #hud:not(.moving) #phoneSticks:not(:has(#flightPanel:not([hidden])))::after {
- content:'Drag to move\A Swipe to look';white-space:pre;order:-1;position:absolute;
- left:var(--padSize);right:min(33%,127px);top:50%;transform:translateY(-50%);
- text-align:center;font-size:13px;line-height:1.5;color:#fffdf3;text-shadow:0 1px 6px #001507,0 0 2px #001507
-}
-/* Group the second row in a flyout while leaving its active trigger visible. */
-.touch-play #hud:has(#leftControls [aria-expanded=true]) :is(#phoneStatus,#phonePrompts,#phoneSticks,#bottom,#marker) {
- visibility:hidden
-}
+.touch-play #hud #bottom #atlasDock {position:static;margin:0;gap:0}
+.touch-play #hud #atlasDock #map {transition:none;width:62px;aspect-ratio:1;display:flex}
+.touch-play #hud #atlasDock #map span,.touch-play #hud #atlasDock #miniText {display:none}
 .touch-play #hud :is(#marker,#locate,#focusRing) {z-index:1}
 .touch-play #hud #marker[hidden] {display:none}
 .touch-play #load p {max-width:86vw}
-
-/* Keep the home exit in the original logo space on compact screens. */
-@media(max-width:680px), (orientation:landscape) and (max-height:550px) {
- .touch-play #hud header .brand {display:none}
- .touch-play #exitGame {font-size:13px;padding:0 11px;gap:5px}
- .touch-play #exitGame .exitDetail {display:none}
-}
-@media(max-width:430px), (orientation:landscape) and (max-height:550px) and (max-width:845px) {
- .touch-play #exitGame {width:44px;flex-direction:column;gap:1px;padding:0;font-size:12px;border-radius:14px}
- .touch-play #exitGame svg {width:17px;height:17px}
-}
-@media(max-width:600px) {
- .touch-play #hud header nav {flex:1;justify-content:flex-end}
- .touch-play #hud #leftControls #journey small,.touch-play #hud #leftControls #journey svg {display:none}
- .touch-play #hud #leftControls #journey.running small {display:block}
- .touch-play #hud #bottom #meter .label {display:none}
- .touch-play #hud #bottom #meter .equiv {font-size:11px;white-space:normal;line-height:1.15}
- .touch-play #hud #bottom #rate {font-size:12px;padding:6px 9px}
- .touch-play #hud #bottom #rate.activeRate svg {display:none}
- .touch-play #hud #phoneStatus #carTools {width:auto}
- .touch-play #hud #phoneStatus #readout {border-radius:12px}
+@media(max-width:480px){
+ .touch-play #hud header :is(#exitGame,#menuToggle,#sizeToggle,#change) {padding:0 10px}
+ .touch-play #hud header #exitGame {width:44px;flex-direction:column;gap:1px;padding:0;font-size:12px;border-radius:14px}
  .touch-play #hud #phoneStatus #readout strong {font-size:13px}
  .touch-play #hud #phoneStatus #readout .reachLine {font-size:12px}
- .touch-play #hud #phonePrompts #action {flex-shrink:1}
- .touch-play #hud #leftControls {grid-template-columns:1fr 1.19fr 1.15fr}
- .touch-play #hud #phoneSticks:has(#takeoff:not([hidden])) #toolset button svg {display:none}
+ .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #bottom {
+  flex-direction:column-reverse;gap:3px
+ }
+ .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #map {width:44px}
+ .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #meter {align-items:center;text-align:center;gap:0}
+ .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #meter .label {display:none}
+ .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #meter .value {font-size:20px}
+ .touch-play #hud #phoneSticks:has(#flightPanel:not([hidden])) #meter .equiv {font-size:11px}
 }
-@media(max-width:380px) {
- .touch-play #hud header nav,.touch-play #hud #leftControls,.touch-play #hud #phoneSticks {gap:4px}
- .touch-play #hud header {gap:4px}
- .touch-play #hud header #change {min-width:84px}
- .touch-play #hud header #change svg,.touch-play #hud header #guide svg {display:none}
- .touch-play #hud header :is(#change,#guide) {padding:0 6px;font-size:12px}
- .touch-play #hud #leftControls :is(#placesToggle,#sizeToggle,#journey) {font-size:12px;gap:2px;padding:0 3px}
- .touch-play #hud #leftControls #sizeToggle small {font-size:10px}
- .touch-play #hud #bottom,.touch-play #hud #bottom #atlasDock {gap:7px}
- .touch-play #hud #bottom #atlasDock #cosmicKey {width:73px}
- .touch-play #hud #bottom #rate {padding:5px 8px;min-width:48px}
- .touch-play #hud #bottom #rate svg {display:none}
- .touch-play #hud #bottom #rate.activeRate::after {display:none}
- .touch-play #hud #bottom #meter .equiv {display:none}
- .touch-play #hud #bottom #meter .label {display:flex;font-size:10px;letter-spacing:0;white-space:normal;line-height:1.1}
- .touch-play #hud #phoneSticks #toolset button {font-size:12px;padding:4px}
- .touch-play #hud #phoneSticks #toolset button svg {display:none}
- .touch-play #hud #phoneSticks #phoneFlight {width:94px}
- .touch-play #hud #phoneSticks #phoneFlight #gait {font-size:12px}
- .touch-play #hud #phonePrompts :is(#free,#action) {font-size:13px;padding:6px 9px}
- .touch-play #hud #phoneSticks:not(:has(#flightPanel:not([hidden])))::after {font-size:12px}
+@media(max-width:390px){
+ .touch-play #hud header #change svg {display:none}
+ .touch-play #hud header :is(#menuToggle,#change,#sizeToggle) {padding:0 7px;gap:4px}
+ .touch-play #hud #phoneMenu :is(button.glass,#placesToggle,#carTools button,#cosmicKey,.cosmicTitle) {font-size:13px}
 }
-@media(max-width:350px) {
- .touch-play #hud #leftControls #placesToggle svg:last-child {display:none}
- .touch-play #hud #leftControls #sizeToggle svg:last-child {width:11px}
- .touch-play #hud #leftControls #sizeToggle small {letter-spacing:-.3px}
- .touch-play #hud #leftControls {grid-template-columns:1fr 1.15fr 1fr}
+@media(max-width:355px){
+ .touch-play #hud header,.touch-play #hud header nav {gap:4px}
+ .touch-play #hud header :is(#sizeToggle,#change,#menuToggle) {font-size:12px;padding:0 6px}
+ .touch-play #hud header #menuToggle svg,.touch-play #hud header #menuToggle::before {display:none}
+ .touch-play #hud header #sizeToggle small {font-size:10px}
+ .touch-play #hud #phoneFlight {width:94px}
+ .touch-play #hud #phoneMenu #rate svg {display:none}
  .touch-play #hud #bodyBox #modes button {font-size:13px}
- .touch-play #hud #leftControls #journey.running small {display:none}
- .touch-play #hud #bottom #meter .value {font-size:19px}
 }
-/* In landscape, reserve the edges for opposite thumbs, and put both
-   navigation rows side by side so the scene retains its full height. */
-@media(orientation:landscape) and (max-height:550px) {
- .touch-play {
-  --top:max(4px,env(safe-area-inset-top,0px));
-  --bottom:max(6px,env(safe-area-inset-bottom,0px));
-  --dock:48px;--stack:5px;--padSize:96px;
-  --toolWidth:103px;
-  --flightWidth:96px;
- }
- .touch-play #hud {
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;
-  grid-template-rows:44px auto minmax(0,1fr) auto var(--dock)
- }
- .touch-play #hud:has(#flightPanel[hidden]) {--flightWidth:-8px}
- .touch-play #hud header {grid-area:1/1;gap:5px;justify-content:flex-start}
- .touch-play #hud header nav {gap:5px;justify-content:flex-start}
- .touch-play #hud header #change {font-size:12px;min-width:96px;padding:0 9px}
- .touch-play #hud header #guide {padding:0 10px;font-size:12px}
- .touch-play #hud header #guide svg,.touch-play #hud header #change svg {display:none}
- .touch-play #hud #leftControls {grid-area:1/2;gap:5px;grid-template-columns:1fr 1.2fr 1.08fr}
- .touch-play #hud #leftControls :is(#placesToggle,#journey,#sizeToggle) {font-size:12px;padding:0 4px;gap:3px}
- .touch-play #hud #leftControls #journey small,.touch-play #hud #leftControls #journey svg {display:none}
- .touch-play #hud #leftControls #journey.running small {display:block}
- .touch-play #hud #bodyBox {width:100%;max-height:calc(100dvh - var(--top) - var(--bottom) - 50px)}
- .touch-play #hud #places #placeList {max-height:calc(100dvh - var(--top) - var(--bottom) - 115px)}
- .touch-play #hud #phoneStatus {grid-area:2/1/3/3;flex-wrap:nowrap}
+@media(orientation:landscape) and (max-height:550px){
+ .touch-play {--padSize:90px;--top:max(4px,env(safe-area-inset-top,0px));--bottom:max(6px,env(safe-area-inset-bottom,0px))}
+ .touch-play #hud {row-gap:4px}
+ .touch-play #hud #phoneStatus {flex-wrap:nowrap}
  .touch-play #hud #phoneStatus #readout {min-width:0;max-width:75%;padding:5px 10px;gap:1px}
  .touch-play #hud #phoneStatus #readout strong {font-size:13px}
- .touch-play #hud #phoneStatus :is(#carTools,#lab) {flex-shrink:0}
- .touch-play #hud #phoneStatus :is(#carTools,#lab) button {padding:4px 7px}
- .touch-play #hud #phoneSticks {grid-area:4/1/6/3;align-self:end;height:var(--thumbs);gap:8px}
- .touch-play #hud #phoneSticks #toolset {width:var(--toolWidth)}
- .touch-play #hud #phoneSticks #toolset button {font-size:12px;padding:4px 6px}
- .touch-play #hud #phoneSticks #toolset button svg {display:none}
- .touch-play #hud #phoneSticks #phoneFlight {width:var(--flightWidth)}
- .touch-play #hud:not(.moving) #phoneSticks::after {display:none}
- .touch-play #hud :is(#phonePrompts,#bottom) {
-  grid-column:1/3;
-  width:auto;
-  margin-left:calc(var(--padSize) + 10px);
-  margin-right:calc(var(--toolWidth) + var(--flightWidth) + 18px)
- }
- .touch-play #hud #phonePrompts {grid-row:4;align-self:end}
- .touch-play #hud #phonePrompts :is(#free,#action) {padding:6px 10px;font-size:13px;flex-shrink:1}
+ .touch-play #hud #phoneStatus #lab {flex-shrink:0}
+ .touch-play #hud #phonePrompts {align-self:end}
  .touch-play #hud #phonePrompts #message {font-size:12px;padding:5px 8px}
- .touch-play #hud #bottom {grid-row:5;justify-content:center;gap:8px}
- .touch-play #hud #bottom #meter {max-width:145px;flex:0 1 auto;align-items:flex-start}
- .touch-play #hud #bottom #meter .value {font-size:21px}
- .touch-play #hud #bottom #meter .label {display:flex}
- .touch-play #hud #bottom #meter .equiv {display:none}
- .touch-play #hud #bottom #rate {padding:4px 8px;font-size:12px;min-width:46px}
- .touch-play #hud #bottom #rate svg {display:none}
- .touch-play #hud #bottom #atlasDock {gap:8px}
- .touch-play #hud #atlasDock #map {width:44px}
- .touch-play #hud #atlasDock #cosmicKey {width:78px}
+ .touch-play #hud #phonePrompts :is(#free,#action) {font-size:13px;padding:6px 10px}
+ .touch-play #hud #phoneSticks #phoneFlight {width:96px}
+ .touch-play #hud #phoneMenu :is(button.glass,#placesToggle,#carTools button,#cosmicKey) {min-height:44px}
+ .touch-play #hud #bottom #meter .value {font-size:22px}
+ .touch-play #hud #bottom #map {width:52px}
  .touch-play #signal div {padding:0}
  .touch-play #signal p {margin:3px 0}
  .touch-play #signal .signalHelp {display:none}
-}
-@media(orientation:landscape) and (max-height:550px) and (max-width:750px) {
- .touch-play #hud header :is(#guide,#change) {padding:0 6px;min-width:0}
- .touch-play #hud header nav,.touch-play #hud header {gap:4px}
- .touch-play #hud #leftControls :is(#sizeToggle,#journey,#placesToggle) {padding:0 2px}
- .touch-play #hud #leftControls #placesToggle svg:last-child {display:none}
- .touch-play #hud #leftControls #sizeToggle small {font-size:10px}
- .touch-play #hud #bottom #meter .label {font-size:10px}
- .touch-play #hud #bottom #rate.activeRate::after {display:none}
- .touch-play #hud #bottom,.touch-play #hud #bottom #atlasDock {gap:6px}
- .touch-play #hud #phoneStatus #readout .reachLine {display:none}
-}
-@media(orientation:landscape) and (max-height:550px) and (max-width:640px) {
- .touch-play {--padSize:85px;--toolWidth:88px;--flightWidth:94px}
- .touch-play #hud header nav,.touch-play #hud header {gap:3px}
- .touch-play #hud header #change {padding:0 2px;letter-spacing:-.02em}
- .touch-play #hud header #guide {font-size:0;width:44px}
- .touch-play #hud header #guide span {display:none}
- .touch-play #hud header #guide svg {display:block}
- .touch-play #hud #leftControls #sizeToggle svg:last-child {display:none}
- .touch-play #hud #bottom #atlasDock #cosmicKey {width:66px;padding:2px}
- .touch-play #hud #bottom #atlasDock #cosmicKey .cosmicTitle {font-size:11px}
- .touch-play #hud #bottom #meter .value {font-size:17px}
- .touch-play #hud #bottom #meter .label {font-size:9px}
- .touch-play #hud #bottom #rate {font-size:11px;padding-inline:5px}
 }
 /* Use the available screen between the sensor housing and home indicator.
    Keep the main close buttons within reach while long sections scroll. */
@@ -400,7 +280,6 @@
 .touch-play #speedPicker #speedValue {font-size:16px;touch-action:manipulation}
 .touch-play #speedPicker #pacePresets button {padding:0 3px;white-space:nowrap;font-size:13px}
 .touch-play #speedPicker #speedScale {margin-block:5px}
-.touch-play #hud #leftControls #sizeToggle[aria-expanded=true] {border-color:#ffe293}
 .touch-play #hud #phoneStatus #readout:has(.reachLine):not(.portraitFence) {
  max-width:100%;width:auto;padding:5px 10px
 }
