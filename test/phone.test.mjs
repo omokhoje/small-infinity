@@ -1,7 +1,7 @@
 import {test,before} from 'node:test';
 import assert from 'node:assert/strict';
 import {boot} from './harness.mjs';
-export const covered = ['exitGame','sizeToggle','journey','placesToggle','data-mode','speedPicker','world','pad','rise','fall'];
+export const covered = ['exitGame','sizeToggle','menuToggle','journey','placesToggle','data-mode','speedPicker','world','pad','rise','fall'];
 
 let $,win,doc,g,click,tick,key,input,pointer;
 let changeLayout;
@@ -25,30 +25,87 @@ test('The touch toolbar offers size, landmarks, view, takeoff and a separate fli
  click('#sizeToggle');click('#humanEnd');tick(.18);await Promise.resolve();
  assert.equal(g.mode,'human');assert.ok($('fall').hidden);
 });
-test('Size drawer and landmark list dismiss cleanly, preserving camera control',()=>{
- click('#placesToggle');click('#sizeToggle');assert.ok($('placeList').hidden);
+function expectMenu(open){
+ assert.equal($('menuToggle').getAttribute('aria-expanded'),String(open));
+ assert.equal($('phoneMenu').hidden,!open);
+}
+function tapMenu(){
+ pointer('#menuToggle','pointerdown');pointer('#menuToggle','pointerup');
+ click('#menuToggle');expectMenu(true);
+}
+test('One collapsible phone menu groups secondary actions and keeps movement, map and camera accessible',()=>{
+ expectMenu(false);
+ assert.equal($('menuToggle').getAttribute('aria-controls'),'phoneMenu');
+ for(const id of ['places','guide','rate','cosmicKey','out','normal','upLook','sound','helpBtn','carTools']){
+  assert.ok($('phoneMenu').contains($(id)),id+' should be in the menu');
+ }
+ for(const id of ['map','meter','change','exitGame','sizeToggle','pad','phoneFlight']){
+  assert.ok($('hud').contains($(id))&&!$('phoneMenu').contains($(id)),id+' must stay outside the menu');
+ }
+ click('#sizeToggle');assert.ok(!$('bodyBox').hidden);
+ tapMenu();assert.ok($('bodyBox').hidden);
+ const sound=g.sound;
+ click('#sound');expectMenu(true);assert.equal(g.sound,!sound);
+ click('#sound');expectMenu(true);assert.equal(g.sound,sound);
+ click('#menuToggle');expectMenu(false);
+ tapMenu();key('Escape');expectMenu(false);assert.ok(!$('panel').open);
+ tapMenu();
+ const down=new win.Event('pointerdown',{bubbles:true,cancelable:true});
+ $('world').dispatchEvent(down);
+ expectMenu(false);assert.ok(down.defaultPrevented);assert.equal(g.look,null);
+});
+test('Phone menu routes to the correct panel and closes behind it',()=>{
+ for(const [button,page] of [['guide','explore'],['helpBtn','help'],['cosmicKey','map']]){
+  tapMenu();click('#'+button);expectMenu(false);
+  assert.ok($('panel').open);assert.equal($('panel').dataset.page,page);
+  click('#closePanel');expectMenu(false);
+ }
+});
+test('Landmark keyboard shortcuts work when the list lives inside Menu',()=>{
+ key('KeyP');expectMenu(true);assert.ok(!$('placeList').hidden);
+ key('KeyP');expectMenu(false);assert.ok($('placeList').hidden);
+});
+test('Size drawer and landmark list dismiss cleanly, preserving camera control',async()=>{
+ tapMenu();click('#placesToggle');expectMenu(true);assert.ok(!$('placeList').hidden);
+ click('#sizeToggle');expectMenu(false);assert.ok($('placeList').hidden);
  key('Escape');assert.ok($('bodyBox').hidden);assert.ok(!$('panel').open);
  click('#sizeToggle');
  const down=new win.Event('pointerdown',{bubbles:true,cancelable:true});
  $('world').dispatchEvent(down);
  assert.ok(down.defaultPrevented);assert.ok($('bodyBox').hidden);assert.equal(g.look,null);
- click('#sizeToggle');click('#journey');tick(.6);assert.ok(g.trip);assert.ok($('bodyBox').hidden);
- click('#journey');assert.ok(g.trip.paused);click('#sizeToggle');click('#humanEnd');
+ for(const i of [4,12]){
+  tapMenu();click('#placesToggle');click('[data-place="'+i+'"]');tick(.1);
+  assert.equal(g.target,i);expectMenu(false);assert.ok($('placeList').hidden);
+ }
+ click('#sizeToggle');assert.ok(!$('journey').closest('[hidden]'));
+ click('#journey');tick(.6);assert.ok(g.trip);assert.ok($('bodyBox').hidden);
+ await Promise.resolve();assert.ok($('phonePrompts').contains($('journey')));
+ click('#journey');assert.ok(g.trip.paused);assert.ok(!$('journey').closest('[hidden]'));
+ click('#sizeToggle');assert.ok($('bodyBox').contains($('journey')));click('#humanEnd');
 });
 test('No native popover — travel speed still opens, applies, dismisses and respects Escape',async()=>{
  assert.ok($('speedPicker').hidden);
- click('#rate');await Promise.resolve();assert.ok(g.picker.open);
+ const openSpeed=async()=>{
+  tapMenu();click('#rate');await Promise.resolve();expectMenu(false);assert.ok(g.picker.open);
+ };
+ await openSpeed();
  click('[data-speed="2"]');assert.equal(g.pace,2);assert.ok(!g.picker.open);
- click('#rate');await Promise.resolve();input('#speedValue',6.3);click('#applySpeed');assert.equal(g.pace,6.3);
- click('#rate');await Promise.resolve();key('Escape');assert.ok(!g.picker.open);assert.equal($('panel').open,false);
- click('#rate');await Promise.resolve();pointer('#world','pointerdown');assert.ok(!g.picker.open);pointer('#world','pointercancel');
+ await openSpeed();input('#speedValue',6.3);click('#applySpeed');assert.equal(g.pace,6.3);
+ await openSpeed();key('Escape');assert.ok(!g.picker.open);assert.equal($('panel').open,false);
+ await openSpeed();pointer('#world','pointerdown');assert.ok(!g.picker.open);pointer('#world','pointercancel');
 });
 test('Phone to desktop transitions preserve event handlers and unique controls',()=>{
  for(let i=0;i<3;i++){
+  tapMenu();click('#placesToggle');
   changeLayout(false);assert.equal($('sizeToggle'),null);assert.ok(!$('bodyBox').hidden);
+  assert.equal($('menuToggle'),null);assert.equal($('phoneMenu'),null);assert.ok($('placeList').hidden);
+  assert.ok($('toolset').contains($('rate')));assert.ok($('atlasDock').contains($('cosmicKey')));
+  assert.ok($('leftControls').contains($('places')));assert.ok($('rightControls').contains($('carTools')));
+  for(const id of ['sound','helpBtn','guide'])assert.ok($(id).closest('header nav'),id);
   assert.ok($('mobile').contains($('pad')));assert.ok($('bodyBox').contains($('journey')));
   changeLayout(true);assert.ok($('phoneSticks').contains($('pad')));
-  assert.ok($('phoneFlight').contains($('takeoff')));assert.ok($('bottom').contains($('rate')));
+  expectMenu(false);
+  assert.ok($('phoneFlight').contains($('takeoff')));assert.ok($('phoneMenu').contains($('rate')));
   const ids=[...doc.querySelectorAll('[id]')].map(e=>e.id);
   assert.equal(ids.length,new Set(ids).size);
   click('#sizeToggle');click('[data-mode="crawl"]');tick(.1);assert.equal(g.mode,'crawl');
@@ -77,10 +134,10 @@ test('Exit game remains a direct, same-tab home link on phones and desktops',()=
   click(exit);assert.ok(allowed)
  }
 });
-test('Look up and ahead work with reduced motion and direct taps',()=>{
+test('Look up and ahead work with reduced motion through the phone menu',()=>{
  g.goto(12);tick(.1);const p=g.pitch;
- click('#upLook');tick(.02);assert.ok(g.lookingUp);assert.equal(g.pan,null);
- click('#upLook');tick(.02);assert.ok(!g.lookingUp);assert.ok(Math.abs(g.pitch-p)<1e-7)
+ tapMenu();click('#upLook');expectMenu(false);tick(.02);assert.ok(g.lookingUp);assert.equal(g.pan,null);
+ tapMenu();click('#upLook');expectMenu(false);tick(.02);assert.ok(!g.lookingUp);assert.ok(Math.abs(g.pitch-p)<1e-7)
 });
 test('A lost WebGL context releases inputs and shows the recovery screen',()=>{
  key('KeyW');tick(.05);const lost=new win.Event('webglcontextlost',{cancelable:true});
