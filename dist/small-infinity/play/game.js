@@ -1040,14 +1040,24 @@ const intro=makeIntro({
   goto(12);sizeUI();
   return p.distanceTo(sites[12].p)
  },
- toggleJourney(){journeySwitch();return {size,trip}},
+ toggleJourney(elapsed=0){
+  journeySwitch();
+  if(elapsed>0){
+   // Reconstruct the saved frame with the same easing and body presets
+   // as the live journey, without counting time spent away from it.
+   trip.t=elapsed;journeyStep(trip.last)
+  }
+  return {size,trip}
+ },
  endJourney(){cancelTrip();resetKeys();rested=false},
- showMap(){open('map','moon')}
+ showMap(){open('map','intro')},
+ onSaved(){toast(touchUI.matches?'Intro saved · Resume from Menu':'Intro saved · Resume from Explore',3200)}
 });
 let nextChapter=0;
 function tourMenu(){
  return '<div id="tour"><div class="label">Guided exploration</div><h2>From the doorstep to the stars</h2><p>Follow the path or start anywhere. Return here with Explore.</p>'+
-  '<button data-do="intro">'+icon('house')+'Replay intro <small>House to Moon</small></button>'+
+  '<div class="introChoices">'+(intro.canResume()?btn('resumeIntro','Resume intro','primary'):'')+
+  '<button data-do="intro">'+icon('house')+'Replay intro</button></div>'+
  chapters.map(([symbol,title,tip],i)=>'<button class="chapter" data-do="tour'+i+'" '+(nextChapter===i?'aria-current="step"':'')+'><span class="chapterNum">'+(i+1)+'</span>'+icon(symbol)+'<span><b>'+title+'</b><small>'+tip+'</small></span><i>›</i></button>').join('')+'</div>'
 }
 function beginChapter(i){
@@ -1292,7 +1302,10 @@ function open(which,idx){
    '<p class="mini">Sources · <a href="https://ipm.ucanr.edu/natural-enemies/leafhopper-anagrus-parasitoids/" target="_blank" rel="noopener">Fairyflies</a> · <a href="https://doi.org/10.3897/zookeys.526.6531" target="_blank" rel="noopener">Beetle size</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11169674/" target="_blank" rel="noopener">Algal sensing</a> · NASA on <a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">Earth</a>, <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener">the Moon</a> and <a href="https://science.nasa.gov/asset/hubble/proxima-centauri/" target="_blank" rel="noopener">Proxima Centauri</a></p>';
  }
  $('contents').innerHTML=content;panel.scrollTop=0;
- if(which==='map')atlas.mount(idx==='moon',idx==='compare')
+ if(which==='map'){
+  atlas.mount(idx==='moon'||idx==='intro',idx==='compare');
+  if(idx==='intro')$('contents').insertAdjacentHTML('afterbegin',btn('resumeIntro','← Back to intro','primary'))
+ }
  if(which==='scale')scalePanel();
 }
 function scalePanel(){
@@ -1332,6 +1345,7 @@ panel.onclick=e=>{
  let op=el.dataset.do;if(!op)return;
  let i=parseInt(op.replace(/[^0-9]/g,''));
  if(op==='intro')return intro.start();
+ if(op==='resumeIntro')return intro.resume();
  if(op.startsWith('tour'))return beginChapter(i);
  if(op==='voyage'){panel.close();voyages.open(2);return}
  if(op==='audio')return audioSwitch();
@@ -1417,7 +1431,7 @@ $('readout').onclick=()=>scenic(frame)||frame===4?approach():target>=0?open('inf
 $('hud').addEventListener('click',e=>{
  // A speaker or landmark click can replace the button's SVG before bubbling.
  if(e.target.closest?.('#phoneMenu,#bodyBox')&&document.querySelector('.touch-play #leftControls > :not([hidden])'))return;
- if(!panel.open&&!$('spacePanel').open&&e.composedPath().some(node=>node.tagName==='BUTTON'))world.focus({preventScroll:true})
+ if(!$('intro').open&&!panel.open&&!$('spacePanel').open&&e.composedPath().some(node=>node.tagName==='BUTTON'))world.focus({preventScroll:true})
 });
 $('bodyRange').addEventListener('pointerup',()=>world.focus({preventScroll:true}));
 window.addEventListener('keydown',e=>{

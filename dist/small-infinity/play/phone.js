@@ -111,7 +111,7 @@ function touchLayout(){
  nav.prepend(sizeToggle);nav.append(menuToggle);
  const menu=group('phoneMenu',$('leftControls'));
  menu.setAttribute('role','group');menu.setAttribute('aria-label','Game controls');
- for(const id of ['places','guide','toolset','carTools','rate','cosmicKey','sound','helpBtn'])move(id,menu);
+ for(const id of ['places','guide','introControls','toolset','carTools','rate','cosmicKey','sound','helpBtn'])move(id,menu);
  const status=group('phoneStatus',hud);
  for(const id of ['readout','lab'])move(id,status);
  const prompts=group('phonePrompts',hud);
