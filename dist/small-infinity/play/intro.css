@@ -19,8 +19,7 @@ body:has(#intro[open]) #hud {visibility:hidden}
  font-size:14px;font-weight:700;color:#fffdf4
 }
 #introSkip:hover,#introMap:hover,#tour [data-do="intro"]:hover {border-color:var(--gold);color:var(--gold)}
-#tour [data-do="intro"] {margin:1px 0 14px;color:var(--gold);background:#ffde920c;border-color:#ffde9266}
-#tour [data-do="intro"] small {font-size:13px;color:#c4dad1;font-weight:500}
+#tour [data-do="intro"] {color:var(--gold);background:#ffde920c;border-color:#ffde9266}
 #intro .introScene {margin-block:auto;width:min(40vw,490px);padding-bottom:1vh}
 .introKicker {display:flex;align-items:center;gap:14px;color:var(--gold);font:12px/1.4 Plex,monospace;letter-spacing:1.5px;text-transform:uppercase}
 .introSteps {display:flex;gap:4px}
@@ -109,6 +108,47 @@ body:has(#intro[open]) #hud {visibility:hidden}
  #intro .introScene {width:48vw;padding:0}
  #introTitle {font-size:clamp(23px,3.8vw,32px)}
  #intro[data-step="moon"] {background:linear-gradient(90deg,#071e1c 13%,#08201eef 24%,#0a2420ce 50%,transparent 68%)}
- #intro[data-step="moon"] .introBar {display:none}
+ #intro[data-step="moon"] .introBar {position:absolute;top:max(8px,env(safe-area-inset-top));right:var(--right-edge)}
+ #intro[data-step="moon"] .brand {display:none}
  #intro[data-step="moon"] .introScene {width:min(55vw,410px)}
+}
+
+/* Resume takes the saved step. Replay always starts a fresh visit. */
+#tour .introChoices {display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+#tour .introChoices button {font-size:14px;min-height:44px;padding:8px 16px}
+#panel[data-page=map] #contents > [data-do="resumeIntro"] {margin-bottom:14px}
+#introControls {display:contents}
+#hud header #replayIntro {display:none}
+#hud header #resumeIntro {
+ height:44px;gap:5px;padding:0 13px 0 10px;border-radius:24px;font-size:14px;font-weight:700;
+ color:#ffe3a3;background:#092821eb;border-color:#ffdc928c;white-space:nowrap
+}
+#hud header #resumeIntro:hover {background:#194033}
+#hud header #resumeIntro svg {width:17px}
+@media (max-width:1510px) {
+ header:has(#resumeIntro:not([hidden])) #compass {width:148px;left:40%}
+}
+@media (max-width:1210px) {
+ header:has(#resumeIntro:not([hidden])) #compass {display:none}
+}
+@media (max-width:930px) {
+ #hud header #introControls {display:none}
+ #hud header:has(#resumeIntro:not([hidden])) #guide::after {
+  content:'';width:7px;height:7px;border-radius:50%;background:#1a664c
+ }
+}
+.touch-play #hud #phoneMenu #introControls {
+ grid-column:1/-1;order:-1;display:flex;gap:7px
+}
+.touch-play #hud #phoneMenu #introControls button {flex:1;min-width:0;white-space:nowrap}
+.touch-play #hud #phoneMenu #introControls #resumeIntro {background:#ffdf9f;color:#122f26}
+.touch-play #hud #phoneMenu #resumeIntro svg {color:inherit}
+.touch-play #hud #phoneMenu:has(#resumeIntro:not([hidden])) #guide {background:#ffffff0e;color:#fffdf4}
+.touch-play #hud #phoneMenu:has(#resumeIntro:not([hidden])) #guide svg {color:var(--gold)}
+.touch-play #hud #leftControls #phoneMenu:has(#placesToggle[aria-expanded=true]) #introControls {display:none}
+.touch-play #hud:has(#resumeIntro:not([hidden])) #menuToggle {border-color:#ffdf9f;color:#ffdf9f}
+@media (max-width:360px) {
+ #tour .introChoices button {padding:7px 10px;font-size:13px}
+ .touch-play #hud #phoneMenu #introControls button {gap:3px}
+ #introSkip {padding-inline:11px;font-size:13px}
 }
