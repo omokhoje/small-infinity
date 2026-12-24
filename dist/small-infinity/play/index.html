@@ -73,11 +73,18 @@
   <button class="circle glass" id="full" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button></nav>
  </header>
  <div id="leftControls"><section id="bodyBox" class="glass">
+  <div class="organismTitle"><strong id="organismLabel">Change organism</strong><span aria-hidden="true">Keys 0–4</span></div>
+  <div id="modes" role="group" aria-labelledby="organismLabel">
+   <button data-mode="human" aria-keyshortcuts="0" title="Human · 5.7 ft (0)"><svg aria-hidden="true"><use href="#human"/></svg>Human</button>
+   <button data-mode="fly" aria-keyshortcuts="1" title="Fairyfly · 19.7 thou (1)"><svg aria-hidden="true"><use href="#wings"/></svg>Fairyfly</button>
+   <button data-mode="crawl" aria-keyshortcuts="2" title="Beetle · 13.3 thou (2)"><svg aria-hidden="true"><use href="#beetle"/></svg>Beetle</button>
+   <button data-mode="cell" aria-keyshortcuts="3" title="Cell · 393.7 µin (3)"><svg aria-hidden="true"><use href="#cellIcon"/></svg>Cell</button>
+   <button data-mode="micro" aria-keyshortcuts="4" title="Bacterium · 39.4 µin (4)"><svg aria-hidden="true"><use href="#microIcon"/></svg>Bacterium</button>
+  </div>
   <div class="row"><label for="bodyRange">Body size</label><output id="bodyNumber" title="thou means thousandths of an inch. µin means millionths of an inch." for="bodyRange">5.7 ft</output></div>
   <input id="bodyRange" type="range" min="0" max="200" value="200" step="0.01" aria-label="Body size from 39.4 microinches to 5.7 feet">
   <div class="endpoints"><button id="cellEnd" title="Bacterial scale (4)">39.4 µin</button><button id="fixZoom" title="Lock camera distance for body comparisons (Z)" aria-pressed="false"><svg><use href="#lock"/></svg>Fixed zoom</button><button id="humanEnd">5.7 ft</button></div>
-  <div id="modes"><button data-mode="human" title="Human · 5.7 ft (0)">Human</button><button data-mode="fly" title="Fairyfly · 19.7 thou (1)">Fly</button><button data-mode="crawl" title="Beetle · 13.3 thou (2)">Crawl</button><button data-mode="cell" title="Single cell · 393.7 µin (3)">Cell</button></div>
-  <button id="journey" title="Play or pause the change in body size (K)"><svg viewBox="0 0 20 20"><path id="playShape" d="M5 3L16 10L5 17Z"/></svg><span id="journeyText">Shrink to cell</span><small id="journeyTime">18 s</small></button>
+  <button id="journey" aria-keyshortcuts="K" title="Play or pause the change in body size (K)"><svg viewBox="0 0 20 20"><path id="playShape" d="M5 3L16 10L5 17Z"/></svg><span id="journeyText">Shrink to cell</span><small id="journeyTime">18 s</small><kbd aria-hidden="true">K</kbd></button>
   <div id="lab" hidden><button id="cross"><svg><use href="#gate"/></svg>Try the crossing</button><button id="sense" title="Compare normal view with light sensing" aria-label="Light sensing"><svg><use href="#eye"/></svg><span>Sense</span></button></div>
  </section>
  <section id="places" class="glass">

@@ -65,19 +65,36 @@ beforeEach(() => {
   assert.equal(game.air,false);
 });
 
+test('The open organism selector names and illustrates all five choices beside Shrink to cell',()=>{
+  const group=$('modes');
+  assert.equal(group.getAttribute('role'),'group');
+  assert.equal(group.getAttribute('aria-labelledby'),'organismLabel');
+  assert.equal($('organismLabel').textContent.trim(),'Change organism');
+  for(const control of [group,$('organismLabel'),$('journey')]){
+    assert.ok($('bodyBox').contains(control));
+    assert.equal(control.closest('[hidden],[inert]'),null);
+  }
+  assert.equal($('journeyText').textContent,'Shrink to cell');
+  const choices=[...group.querySelectorAll('button[data-mode]')];
+  assert.deepEqual(choices.map(button=>[button.dataset.mode,button.textContent.trim()]),[
+    ['human','Human'],['fly','Fairyfly'],['crawl','Beetle'],['cell','Cell'],['micro','Bacterium']
+  ]);
+  for(const button of choices)assert.ok(button.querySelector('svg'),button.dataset.mode+' icon');
+});
+
 test('every body button and 0–4 shortcut snaps to its real size without a teleport',()=>{
   const start=position(), d=game.dist, equivalent=game.tripMeters;
   const choices=[
     ['fly',.5,'19.7 thou','Digit1'],
     ['crawl',.338,'13.3 thou','Digit2'],
     ['cell',.01,'393.7 µin','Digit3'],
-    ['cell',.001,'39.4 µin','Digit4','#cellEnd'],
+    ['micro',.001,'39.4 µin','Digit4'],
     ['human',1750,'5.7 ft','Digit0']
   ];
-  for(const useKey of [false,true])for(const [body,mm,label,code,selector] of choices){
-    if(useKey)tap(code);else click(selector||modeButton(body));
+  for(const useKey of [false,true])for(const [body,mm,label,code] of choices){
+    if(useKey)tap(code);else click(modeButton(body));
     tick(.1);
-    assert.equal(game.mode,body);
+    assert.equal(game.mode,body==='micro'?'cell':body);
     assert.equal(game.size,mm);
     assert.equal($('bodyNumber').textContent,label);
     assert.equal($('bodyRange').getAttribute('aria-valuetext'),label);
@@ -89,6 +106,12 @@ test('every body button and 0–4 shortcut snaps to its real size without a tele
     assert.equal(game.dist,d);
     assert.equal(game.tripMeters,equivalent);
   }
+  click('#cellEnd');tick(.1);
+  assert.equal(game.mode,'cell');assert.equal(game.size,.001);
+  assert.equal(doc.querySelector('[data-mode="micro"]').getAttribute('aria-pressed'),'true');
+  assert.equal(doc.querySelector('[data-mode="cell"]').getAttribute('aria-pressed'),'false');
+  assertHere(start,'Bacterial slider endpoint preserves location');
+  assert.equal(game.target,12);assert.equal(game.dist,d);assert.equal(game.tripMeters,equivalent);
 });
 
 test('size slider, keyboard increments and fixed zoom preserve a comparison point',()=>{

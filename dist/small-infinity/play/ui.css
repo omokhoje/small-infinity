@@ -615,3 +615,47 @@ background-size:9px 2px,2px 9px;background-repeat:no-repeat;filter:drop-shadow(0
 #speedPicker.fallback{z-index:60}
 .touch-play .keyboardOnly{display:none}
 #world,#pad,#rise,#fall{-webkit-touch-callout:none;-webkit-user-select:none;touch-action:none}
+
+/* Lead with the named organisms, then offer continuous size adjustment. */
+#bodyBox .organismTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+#organismLabel{font-size:17px;letter-spacing:-.3px;line-height:1.25}
+.organismTitle span{font:11px Plex,monospace;color:#c6d9cc}
+#bodyBox #modes{gap:3px;background:none;padding:0;margin-bottom:14px}
+#bodyBox #modes button{
+ min-width:0;min-height:58px;flex:1 0 auto;flex-direction:column;gap:5px;
+ background:#ffffff0a;border:1px solid #d8ffe22b;color:#f1f6ef;
+ font:700 12px/1.15 Manrope,sans-serif;letter-spacing:-.15px;border-radius:10px;padding:6px 4px
+}
+#bodyBox #modes button svg{width:23px;height:23px;color:#ffdf9f}
+#bodyBox #modes [data-mode=fly] svg{width:30px}
+#bodyBox #modes button:hover{background:#ffffff20;border-color:#f8dfac}
+#bodyBox #modes button[aria-pressed=true]{background:#c6edda;color:#102e25;border-color:#dffff0}
+#bodyBox #modes button[aria-pressed=true] svg{color:inherit}
+#bodyBox #journey{min-height:44px;margin-top:4px;font-size:15px;border-radius:12px}
+#bodyBox #journey kbd{border-color:#142e2344;background:#fff5;font:12px Plex,monospace;min-width:22px;height:22px}
+@media (pointer:fine) and (min-width:681px){
+ html:not(.touch-play) #leftControls{width:300px}
+ #bodyBox{padding:15px}
+ #bodyBox .endpoints button{margin-bottom:6px}
+ #bodyBox .row{font-size:14px;color:#dcebe1}
+ #bodyBox #bodyRange{margin:3px 0}
+ #bodyBox .row output{font-size:14px}
+ #bodyBox #modes button{padding-inline:3px}
+ #bodyBox #journey{background:linear-gradient(90deg,#f5ba63 var(--elapsed,0%),#ffdc92 var(--elapsed,0%))}
+ #placeList{max-height:clamp(94px,calc(100dvh - 554px),376px)}
+}
+@media (max-width:1120px) and (pointer:fine), (max-height:715px) and (pointer:fine){
+ html:not(.touch-play) #leftControls{width:263px}
+ #bodyBox{padding:11px}
+ #bodyBox #modes button{padding-inline:2px;min-height:50px;font-size:11px;gap:3px}
+ #bodyBox #modes{margin-bottom:9px}
+ #bodyBox .organismTitle{margin-bottom:7px}
+ #bodyBox #journey{font-size:14px;min-height:40px}
+}
+/* Reserve space for the organism picker and the tools on small desktops. */
+@media (min-width:681px) and (max-width:940px) and (pointer:fine){
+ html:not(.touch-play) #hud #readout:not(.portraitFence){
+  left:calc(50% + 30px);top:92px;transform:translateX(-50%);
+  max-width:calc(100vw - 487px - 2 * var(--gutter));overflow-wrap:anywhere
+ }
+}

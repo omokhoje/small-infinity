@@ -9,17 +9,16 @@ sizeToggle.id='sizeToggle';
 sizeToggle.className='glass';
 sizeToggle.setAttribute('aria-controls','bodyBox');
 sizeToggle.setAttribute('aria-expanded','false');
-sizeToggle.innerHTML='<span><b></b><small></small></span><svg aria-hidden="true"><use href="#chev"/></svg>';
+sizeToggle.innerHTML='<span><b>Change body</b><small></small></span><svg aria-hidden="true"><use href="#chev"/></svg>';
 
-const names={human:'Human',fly:'Fairyfly',crawl:'Beetle',cell:'Cell'};
 function updateLabel(){
- const active=$('modes').querySelector('[aria-pressed="true"]');
- const name=Number($('bodyRange').value)===0?'Bacterium':names[active?.dataset.mode]||'Body size';
+ const name=$('modes').querySelector('[aria-pressed="true"]')?.textContent.trim()||'Body';
  const size=$('bodyNumber').textContent;
- const b=sizeToggle.querySelector('b'),s=sizeToggle.querySelector('small');
- if(b.textContent!==name||s.textContent!==size){
-  b.textContent=name;s.textContent=size;
-  sizeToggle.setAttribute('aria-label','Body size, '+name+', '+size)
+ const label=sizeToggle.querySelector('small');
+ const summary=name+' · '+size;
+ if(label.textContent!==summary){
+  label.textContent=summary;
+  sizeToggle.setAttribute('aria-label','Change body, '+name+', '+size)
  }
 }
 const menuToggle=document.createElement('button');
@@ -29,11 +28,11 @@ menuToggle.setAttribute('aria-controls','phoneMenu');
 menuToggle.setAttribute('aria-expanded','false');
 menuToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span>';
 
-// One drawer at a time. Keep the real journey button available while a
-// size change is running or paused, even when its drawer is closed.
+// Use one live button for shrink, pause, resume and grow. It stays in
+// reach during play and moves into the drawer when fine-tuning size.
 function positionJourney(){
  const button=$('journey');
- const dest=button.hasAttribute('data-trip')&&$('bodyBox').hidden?$('phonePrompts'):$('bodyBox');
+ const dest=$('bodyBox').hidden?$('phonePrompts'):$('bodyBox');
  if(button.parentElement!==dest)dest.append(button)
 }
 function drawer(id){
@@ -51,7 +50,7 @@ function toggle(event){
  const id=event.currentTarget.getAttribute('aria-controls');
  const open=$(id).hidden;
  drawer(open?id:null);
- if(event.detail===0&&open)$(id).querySelector('input,button').focus({preventScroll:true});
+ if(event.detail===0&&open)$(id).querySelector('#modes [aria-pressed=true],#placesToggle').focus({preventScroll:true});
  event.stopPropagation()
 }
 sizeToggle.onclick=menuToggle.onclick=toggle;
@@ -82,7 +81,6 @@ function shortcuts(e){
  }else if(/^(Key[GHJMFXK]|Digit[0-4])$/.test(e.code))drawer(null)
 }
 const watch=new MutationObserver(updateLabel);
-const journeyWatch=new MutationObserver(positionJourney);
 const restore=[];
 function group(id,parent){
  const node=document.createElement('div');node.id=id;parent.append(node);
@@ -97,13 +95,14 @@ function move(id,parent,before=null){
 function touchLayout(){
  if(compact.matches===document.documentElement.classList.contains('touch-play'))return;
  if(!compact.matches){
-  watch.disconnect();journeyWatch.disconnect();
+  watch.disconnect();
   document.removeEventListener('pointerdown',pressOutside,true);
   document.removeEventListener('keydown',shortcuts,true);
   document.removeEventListener('click',preset,true);
   drawer(null);
   $('bodyBox').hidden=false;positionJourney();
   while(restore.length)restore.pop()();
+  $('lab').before($('journey'));
   sizeToggle.remove();menuToggle.remove();
   document.documentElement.classList.remove('touch-play');
   return
@@ -125,7 +124,6 @@ function touchLayout(){
  drawer(null);
  updateLabel();
  watch.observe($('bodyNumber'),{childList:true,characterData:true,subtree:true});
- journeyWatch.observe($('journey'),{attributes:true,attributeFilter:['data-trip']});
  document.addEventListener('pointerdown',pressOutside,true);
  document.addEventListener('keydown',shortcuts,true);
  document.addEventListener('click',preset,true)
