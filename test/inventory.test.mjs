@@ -53,6 +53,10 @@ test('The project launches the game, offers touch instructions, credits ChatGPT 
  const page=new JSDOM(read('dist/small-infinity/index.html')).window.document;
  assert.ok(page.querySelector('a[href="/small-infinity/play/"]'));
  assert.ok(page.querySelector('a[href="https://github.com/omokhoje"]'));
+ const home=page.querySelector('header a.logo');
+ const projects=page.querySelector('nav a[href="https://omokhoje.com/projects/"]');
+ assert.equal(home.href,'https://omokhoje.com/');
+ assert.equal(projects?.textContent,'Projects','Projects needs its own listing page');
  const source=page.querySelector('.project-code');
  assert.equal(source.href,'https://github.com/omokhoje/small-infinity');
  assert.ok(source.relList.contains('noopener'));assert.match(source.textContent,/source/i);

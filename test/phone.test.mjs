@@ -1,7 +1,7 @@
 import {test,before} from 'node:test';
 import assert from 'node:assert/strict';
 import {boot} from './harness.mjs';
-export const covered = ['sizeToggle','journey','placesToggle','data-mode','speedPicker','world','pad','rise','fall'];
+export const covered = ['exitGame','sizeToggle','journey','placesToggle','data-mode','speedPicker','world','pad','rise','fall'];
 
 let $,win,doc,g,click,tick,key,input,pointer;
 let changeLayout;
@@ -53,6 +53,28 @@ test('Phone to desktop transitions preserve event handlers and unique controls',
   assert.equal(ids.length,new Set(ids).size);
   click('#sizeToggle');click('[data-mode="crawl"]');tick(.1);assert.equal(g.mode,'crawl');
   click('#sizeToggle');click('#humanEnd');tick(.1);assert.equal(g.mode,'human')
+ }
+});
+test('Exit game remains a direct, same-tab home link on phones and desktops',()=>{
+ for(const compact of [true,false,true]){
+  changeLayout(compact);
+  const exit=$('exitGame');
+  assert.ok(exit?.matches('#hud header a[href]'));
+  assert.match(exit.textContent,/Exit game/);
+  assert.equal(exit.href,'https://omokhoje.com/');
+  assert.equal(exit.target||'_self','_self');
+  assert.equal(exit.closest('[hidden],[inert]'),null);
+  exit.focus();assert.equal(doc.activeElement,exit);
+  assert.equal(key('Enter','keydown',{target:exit}).defaultPrevented,false);
+  key('Enter','keyup',{target:exit});
+  if(compact){
+   pointer(exit,'pointerdown');pointer(exit,'pointerup');
+   assert.equal(g.look,null)
+  }
+  // Observe the final click after the game's listeners, before jsdom navigates.
+  let allowed=false;
+  win.addEventListener('click',e=>{allowed=!e.defaultPrevented;e.preventDefault()},{once:true});
+  click(exit);assert.ok(allowed)
  }
 });
 test('Look up and ahead work with reduced motion and direct taps',()=>{

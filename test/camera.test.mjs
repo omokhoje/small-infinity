@@ -12,7 +12,7 @@ const returnToHouse=()=>{
  if($('panel').open)click('#closePanel');
  if(g.picker.open)click('#speedClose');
  if(g.wide)click('#normal');
- click('#humanEnd');g.goto(12);if(g.first)click('#change');tick(1);
+ g.goto(12);click('#humanEnd');assert.equal(g.mode,'human');if(g.first)click('#change');tick(1);
 };
 beforeEach(returnToHouse);
 
@@ -55,6 +55,52 @@ test('Scenic look returns at the oak, table, fence, car and house',()=>{
   tap('KeyU');tick(1.55);almost(g.pitch,pitch);angle(g.yaw,yaw);
   assert.equal(g.lookingUp,false)
  }
+});
+function checkVerticalLook(){
+ const gaze=()=>g.camera.getWorldDirection(g.p.clone());
+ const forward=gaze(),heading=Math.atan2(forward.x,-forward.z);
+ const origin=g.p.clone(),bearing=g.drive.yaw,pose=g.camera.quaternion.clone();
+ assert.equal($('upLook').textContent,'Look up');
+ click('#upLook');
+ for(const dt of [.24,.32,.72]){
+  tick(dt);
+  const dir=gaze();angle(Math.atan2(dir.x,-dir.z),heading)
+ }
+ assert.equal($('upLook').textContent,'Look ahead');
+ assert.ok(Math.asin(gaze().y)>Math.asin(forward.y)+.25,'Look up must raise the rendered gaze');
+ tap('KeyU');
+ for(const dt of [.28,.3,.7]){
+  tick(dt);
+  const dir=gaze();angle(Math.atan2(dir.x,-dir.z),heading)
+ }
+ assert.equal($('upLook').textContent,'Look up');
+ almost(g.camera.quaternion.angleTo(pose),0,.002);
+ angle(g.drive.yaw,bearing);assert.deepEqual(g.p,origin)
+}
+test('At the tire, Face car turns the fly and Look up and Look ahead only tilt the camera',()=>{
+ click('[data-mode="fly"]');tick(1);
+ const hold=(code,seconds)=>{key(code);tick(seconds);key(code,'keyup');tick(.7)};
+ for(const first of [false,true]){
+  g.goto(11);tick(1);if(g.first!==first)click('#change');tick(.5);
+  hold('KeyA',.8);hold('KeyW',2);hold('KeyA',1.2);
+  assert.ok(g.air);assert.equal($('upLook').textContent,'Face car');
+  const away=g.cameraHeading;
+  click('#upLook');tick(1.3);
+  assert.ok(Math.abs(Math.sin((g.cameraHeading-away)/2))>.3);
+  checkVerticalLook()
+ }
+});
+test('The car roof and tire contact leave the vertical look control available',()=>{
+ click('[data-mode="fly"]');g.goto(11);tick(1);
+ key('KeyW');tick(2);key('KeyW','keyup');tick(1);
+ assert.equal(g.inReach,11);
+ key('KeyA');tick(.95);key('KeyA','keyup');tick(1);
+ checkVerticalLook();
+ click('#roof');tick(1);assert.ok(g.air);checkVerticalLook()
+});
+test('Look up raises a human gaze above the car and keeps a fly facing the fence',()=>{
+ g.goto(11);tick(1);checkVerticalLook();
+ click('[data-mode="fly"]');g.goto(13);tick(1);checkVerticalLook()
 });
 test('Walk, swipe, centering and view changes can interrupt automatic looking',()=>{
  click('#upLook');tick(.4);key('KeyW');tick(.28);key('KeyW','keyup');tick(.44);assert.equal(g.lookingUp,false);
