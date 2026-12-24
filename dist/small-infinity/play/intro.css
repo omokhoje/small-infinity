@@ -1,0 +1,114 @@
+/* Keep the live garden visible and the movement controls out of the way. */
+body:has(#intro[open]) #hud {visibility:hidden}
+#intro::backdrop {background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#intro {
+ --x:max(5.5vw,env(safe-area-inset-left),22px);
+ --right-edge:max(4vw,env(safe-area-inset-right),18px);
+ --floor:max(7dvh,env(safe-area-inset-bottom),22px);
+ position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+ background:linear-gradient(90deg,#061d1bf5 0%,#09221fce 24%,#09221f44 46%,transparent 61%),
+   linear-gradient(180deg,#06171370,transparent 22%,transparent 64%,#05191275);
+ margin:0;border:0;border-radius:0;padding:max(3.6dvh,env(safe-area-inset-top),18px) var(--right-edge) var(--floor) var(--x);
+ box-shadow:none;overflow:auto;color:#fffdf3;
+}
+#intro[open] {display:flex;flex-direction:column;gap:18px}
+#intro .introBar {display:flex;align-items:center;justify-content:space-between;min-height:44px}
+#intro .brand {text-shadow:0 2px 7px #0319175e}
+#introSkip,#introMap,#tour [data-do="intro"] {
+ min-height:44px;padding:0 18px;border-radius:24px;border:1px solid #ebffe55c;background:#092320cc;
+ font-size:14px;font-weight:700;color:#fffdf4
+}
+#introSkip:hover,#introMap:hover,#tour [data-do="intro"]:hover {border-color:var(--gold);color:var(--gold)}
+#tour [data-do="intro"] {margin:1px 0 14px;color:var(--gold);background:#ffde920c;border-color:#ffde9266}
+#tour [data-do="intro"] small {font-size:13px;color:#c4dad1;font-weight:500}
+#intro .introScene {margin-block:auto;width:min(40vw,490px);padding-bottom:1vh}
+.introKicker {display:flex;align-items:center;gap:14px;color:var(--gold);font:12px/1.4 Plex,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.introSteps {display:flex;gap:4px}
+.introSteps i {width:22px;height:3px;border-radius:3px;background:#e9fff247}
+.introSteps i:first-child,#intro:is([data-step="cell"],[data-step="moon"]) i:nth-child(2),#intro[data-step="moon"] .introSteps i {background:var(--gold)}
+#introTitle {margin:18px 0 14px;color:#fffdf3;font:400 clamp(43px,5.6vw,80px)/1.01 var(--serif);letter-spacing:-.046em;text-wrap:balance}
+#introText {margin:0;max-width:39ch;color:#f1f8ef;font:500 clamp(16px,1.36vw,20px)/1.55 Manrope,sans-serif;text-wrap:pretty}
+#intro .introScene {text-shadow:0 1px 8px #00171173}
+.introActions {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+#introNext {border-radius:32px;font-size:16px;padding:15px 23px;min-height:52px;gap:15px;background:#ffdc92;color:#132e25}
+#introNext:hover {background:#ffebc2}
+#introNext svg {width:19px;height:19px;stroke-width:2}
+#introTime {font:14px Plex,monospace;color:#e0eee6}
+#introMeter {margin-top:22px;max-width:390px;font-size:16px}
+#introCount {font:500 32px/1.2 Plex,monospace;color:var(--gold)}
+.introTrack {border-radius:4px;background:#edfff33d;height:4px;margin:10px 0}
+.introTrack i {display:block;border-radius:inherit;background:var(--gold);height:100%;width:var(--progress)}
+.introScale {display:flex;justify-content:space-between;font:13px Plex,monospace;color:#c7dbd4}
+#introSize {color:white}
+#introRoutes {margin-top:18px;display:grid;gap:6px;max-width:430px}
+#introRoutes div {display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+#introRoutes svg,#introRoutes canvas {color:var(--gold);width:29px;height:29px}
+#introRoutes span {display:flex;flex:1;gap:8px;align-items:center;justify-content:center;white-space:nowrap;color:var(--gold);font:14px Plex,monospace}
+#introRoutes span::before,#introRoutes span::after {content:'';flex:1;border-bottom:1px dashed #e8d59e96}
+@media (orientation:landscape) {
+ /* Leave the avatar beside the text even on a short phone. */
+ body:has(#intro[open]) #world {transform:translateX(13vw)}
+ #intro {background:linear-gradient(90deg,#071e1c 13%,#08201eef 22%,#0a2420bc 39%,transparent 61%),linear-gradient(#04191266,transparent 20%)}
+}
+@media (max-width:1060px),(max-height:680px) {
+ #intro {--x:max(4vw,env(safe-area-inset-left),16px);--floor:max(4vh,env(safe-area-inset-bottom),14px)}
+ #intro .introScene {width:45vw}
+ .introActions {gap:9px;margin-top:18px}
+ #introNext,#introMap {min-height:45px;font-size:14px;padding:10px 16px;gap:8px}
+ #introTitle {font-size:clamp(32px,5vw,54px);margin:12px 0}
+ #introText {font-size:16px;line-height:1.45}
+ #introRoutes div {font-size:14px;gap:5px}
+ #introRoutes span {font-size:13px;gap:4px}
+ #introRoutes :is(canvas,svg) {width:25px;height:25px}
+}
+@media (orientation:portrait) {
+ body:has(#intro[open]) #world {transform:translateY(-10dvh)}
+ #intro {--floor:max(4dvh,env(safe-area-inset-bottom),18px);--x:max(5.5vw,16px);--right-edge:var(--x);
+  background:linear-gradient(#0618167d,transparent 18%,transparent 37%,#09221e55 49%,#08211efa 70%,#071e1c 90%)}
+ #intro .introScene {width:min(100%,540px);padding:0;margin:auto auto 0}
+ #intro .brand {font-size:clamp(23px,5vw,34px);gap:7px}
+ #intro .brand svg {width:36px;height:36px}
+ #introSkip {font-size:13px;padding-inline:14px}
+ #introTitle {font-size:clamp(30px,8.3vw,53px);margin:10px 0}
+ #introText {font-size:clamp(15px,3.7vw,18px);line-height:1.45;max-width:47ch}
+ #intro:where([data-step="shrink"],[data-step="cell"],[data-step="moon"]) {
+  background:linear-gradient(#0618167d,transparent 15%,transparent 42%,#08211e41 53%,#08211eda 64%,#071e1c 90%)
+ }
+ #introMeter,#introRoutes {margin-top:14px}
+ #introCount {font-size:26px}
+ .introActions {margin-top:18px;gap:10px}
+ #introNext,#introMap {padding-inline:14px;font-size:14px;gap:7px;min-height:48px}
+}
+@media(max-width:380px),(orientation:portrait) and (max-height:690px),(orientation:landscape) and (max-height:510px) {
+ #intro {padding-top:max(env(safe-area-inset-top),9px);--floor:max(13px,env(safe-area-inset-bottom))}
+ #intro[open] {gap:6px}
+ #intro .brand {font-size:23px;gap:6px}
+ #intro .brand svg {width:32px;height:32px}
+ #intro .introKicker {font-size:10.5px;letter-spacing:1px;gap:10px}
+ #introTitle {font-size:clamp(26px,7.5vw,31px);margin:7px 0}
+ #introText {font-size:14px;line-height:1.35}
+ #introMeter,#introRoutes,.introActions {margin-top:10px}
+ #intro[data-step="moon"] #introTitle {text-wrap:initial}
+ .introTrack {margin:5px 0}
+ #introCount {font-size:21px}
+ #introRoutes {gap:3px}
+ #introRoutes div {font-size:13px}
+ #introRoutes span,.introScale {font-size:12px}
+ #introRoutes :is(canvas,svg) {width:21px;height:21px}
+ #introNext,#introMap {min-height:44px;padding:8px 12px;font-size:13px}
+ #intro[data-step="moon"] #introNext svg {display:none}
+
+}
+@media (orientation:portrait) and (max-height:710px) {
+ body:has(#intro[open]) #world {transform:translateY(-13dvh)}
+ #intro[data-step="moon"],#intro[data-step="shrink"] {
+  background:linear-gradient(#0618167d,transparent 15%,transparent 39%,#08211e66 50%,#08211eea 61%,#071e1c 87%)
+ }
+}
+@media (orientation:landscape) and (max-height:510px) {
+ #intro .introScene {width:48vw;padding:0}
+ #introTitle {font-size:clamp(23px,3.8vw,32px)}
+ #intro[data-step="moon"] {background:linear-gradient(90deg,#071e1c 13%,#08201eef 24%,#0a2420ce 50%,transparent 68%)}
+ #intro[data-step="moon"] .introBar {display:none}
+ #intro[data-step="moon"] .introScene {width:min(55vw,410px)}
+}
