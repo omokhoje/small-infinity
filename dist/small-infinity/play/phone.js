@@ -22,40 +22,67 @@ function updateLabel(){
   sizeToggle.setAttribute('aria-label','Body size, '+name+', '+size)
  }
 }
-function showSize(open){
- sizeToggle.setAttribute('aria-expanded',String(open));
- $('bodyBox').hidden=!open;
- if(open)$('bodyBox').scrollTop=0
+const menuToggle=document.createElement('button');
+menuToggle.type='button';
+menuToggle.id='menuToggle';
+menuToggle.setAttribute('aria-controls','phoneMenu');
+menuToggle.setAttribute('aria-expanded','false');
+menuToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span>';
+
+// One drawer at a time. Keep the real journey button available while a
+// size change is running or paused, even when its drawer is closed.
+function positionJourney(){
+ const button=$('journey');
+ const dest=button.hasAttribute('data-trip')&&$('bodyBox').hidden?$('phonePrompts'):$('bodyBox');
+ if(button.parentElement!==dest)dest.append(button)
 }
-function closePlaces(){
- if(!$('placeList').hidden)$('placesToggle').click()
+function drawer(id){
+ const menu=id==='phoneMenu',size=id==='bodyBox';
+ if(!menu&&!$('placeList').hidden)$('placesToggle').click();
+ $('phoneMenu').hidden=!menu;
+ $('bodyBox').hidden=!size;
+ sizeToggle.setAttribute('aria-expanded',String(size));
+ menuToggle.setAttribute('aria-expanded',String(menu));
+ menuToggle.querySelector('span').textContent=menu?'Close':'Menu';
+ if(id)$(id).scrollTop=0;
+ positionJourney()
 }
-sizeToggle.addEventListener('click',()=>{
- closePlaces();
- showSize($('bodyBox').hidden)
-});
+function toggle(event){
+ const id=event.currentTarget.getAttribute('aria-controls');
+ const open=$(id).hidden;
+ drawer(open?id:null);
+ if(event.detail===0&&open)$(id).querySelector('input,button').focus({preventScroll:true});
+ event.stopPropagation()
+}
+sizeToggle.onclick=menuToggle.onclick=toggle;
 function pressOutside(event){
- // A tap on the garden that dismisses a drawer should not also select
- // a landmark or start a camera drag.
- if($('bodyBox').hidden&&$('placeList').hidden)return;
- if(!event.target.closest('#sizeToggle, #bodyBox'))showSize(false);
- if(!event.target.closest('#places'))closePlaces();
+ if($('bodyBox').hidden&&$('phoneMenu').hidden)return;
+ if(event.target.closest('#sizeToggle,#menuToggle,#phoneMenu,#bodyBox'))return;
+ drawer(null);
+ // A dismissal tap must not start a camera drag or select a landmark.
  if(event.target===$('world')){event.preventDefault();event.stopPropagation()}
 }
 function preset(event){
- if(event.target.closest('#modes button, #cellEnd, #humanEnd, #placesToggle, #journey'))showSize(false);
- if(event.target.closest('#pad, #rise, #fall'))hud.classList.add('moving')
+ const button=event.target.closest('button');
+ if(!button)return;
+ if(button.closest('#phoneMenu')&&!button.matches('#placesToggle,#sound')||
+    button.matches('#modes button,#cellEnd,#humanEnd,#journey,#change'))drawer(null)
 }
-function escape(event){
- if(event.code==='Escape'&&!$('bodyBox').hidden){
-  event.preventDefault();event.stopPropagation();showSize(false);
-  sizeToggle.focus({preventScroll:true})
+function shortcuts(e){
+ if($('panel').open||$('spacePanel').open||e.altKey||e.ctrlKey||e.metaKey||e.target.id==='speedValue')return;
+ if(e.code==='KeyP'&&!e.repeat){
+  e.preventDefault();e.stopPropagation();
+  if(!$('placeList').hidden){drawer(null);menuToggle.focus();return}
+  drawer('phoneMenu');$('placesToggle').click();$('placesToggle').focus();return
  }
-}
-function moved(event){
- if(event.buttons&&event.target.closest('#pad, #world'))hud.classList.add('moving')
+ if($('bodyBox').hidden&&$('phoneMenu').hidden)return;
+ if(e.code==='Escape'){
+  const trigger=$('bodyBox').hidden?menuToggle:sizeToggle;
+  e.preventDefault();e.stopPropagation();drawer(null);trigger.focus({preventScroll:true})
+ }else if(/^(Key[GHJMFXK]|Digit[0-4])$/.test(e.code))drawer(null)
 }
 const watch=new MutationObserver(updateLabel);
+const journeyWatch=new MutationObserver(positionJourney);
 const restore=[];
 function group(id,parent){
  const node=document.createElement('div');node.id=id;parent.append(node);
@@ -70,38 +97,38 @@ function move(id,parent,before=null){
 function touchLayout(){
  if(compact.matches===document.documentElement.classList.contains('touch-play'))return;
  if(!compact.matches){
-  watch.disconnect();
+  watch.disconnect();journeyWatch.disconnect();
   document.removeEventListener('pointerdown',pressOutside,true);
-  document.removeEventListener('keydown',escape,true);
+  document.removeEventListener('keydown',shortcuts,true);
   document.removeEventListener('click',preset,true);
-  document.removeEventListener('pointermove',moved,true);
-  showSize(false);$('bodyBox').hidden=false;closePlaces();
+  drawer(null);
+  $('bodyBox').hidden=false;positionJourney();
   while(restore.length)restore.pop()();
-  sizeToggle.remove();
+  sizeToggle.remove();menuToggle.remove();
   document.documentElement.classList.remove('touch-play');
   return
  }
- const left=$('leftControls');
- left.prepend(sizeToggle);
- move('journey',left,$('places'));
+ const nav=hud.querySelector('header nav');
+ nav.prepend(sizeToggle);nav.append(menuToggle);
+ const menu=group('phoneMenu',$('leftControls'));
+ menu.setAttribute('role','group');menu.setAttribute('aria-label','Game controls');
+ for(const id of ['places','guide','toolset','carTools','rate','cosmicKey','sound','helpBtn'])move(id,menu);
  const status=group('phoneStatus',hud);
- for(const id of ['readout','carTools','lab'])move(id,status);
+ for(const id of ['readout','lab'])move(id,status);
  const prompts=group('phonePrompts',hud);
  for(const id of ['message','trueScale','free','action'])move(id,prompts);
- move('rate',$('bottom'),$('atlasDock'));
  const sticks=group('phoneSticks',hud);
- move('pad',sticks);
- move('toolset',sticks);
+ move('pad',sticks);move('bottom',sticks);
  const flight=group('phoneFlight',sticks);
  for(const id of ['flightPanel','rise','fall'])move(id,flight);
  document.documentElement.classList.add('touch-play');
- showSize(false);
+ drawer(null);
  updateLabel();
  watch.observe($('bodyNumber'),{childList:true,characterData:true,subtree:true});
+ journeyWatch.observe($('journey'),{attributes:true,attributeFilter:['data-trip']});
  document.addEventListener('pointerdown',pressOutside,true);
- document.addEventListener('keydown',escape,true);
- document.addEventListener('click',preset,true);
- document.addEventListener('pointermove',moved,true)
+ document.addEventListener('keydown',shortcuts,true);
+ document.addEventListener('click',preset,true)
 }
 compact.addEventListener('change',touchLayout);
 touchLayout();
